@@ -1,0 +1,44 @@
+[
+  {
+    "id": "givewell-donation",
+    "url": "https://www.givewell.org/about/donate/cryptocurrency/thank-you",
+    "expected_label": "donation",
+    "min_mentions": 1,
+    "notes": "Публичная страница с адресами для пожертвований."
+  },
+  {
+    "id": "yafa-donation",
+    "url": "https://www.yafarelief.org/donation",
+    "expected_label": "donation",
+    "min_mentions": 1,
+    "notes": "Публичная страница благотворительного пожертвования."
+  },
+  {
+    "id": "konscious-donation",
+    "url": "https://www.konscious.org/donatecrypto",
+    "expected_label": "donation",
+    "min_mentions": 1,
+    "notes": "Публичная страница с криптовалютными адресами для пожертвований."
+  },
+  {
+    "id": "ofac-tornado-cash",
+    "url": "https://ofac.treasury.gov/recent-actions/20220808",
+    "expected_label": "sanctions",
+    "min_mentions": 1,
+    "notes": "Публичное санкционное уведомление OFAC."
+  },
+  {
+    "id": "ofac-iran-network",
+    "url": "https://ofac.treasury.gov/recent-actions/20250916",
+    "expected_label": "sanctions",
+    "min_mentions": 1,
+    "notes": "Публичное санкционное уведомление OFAC."
+  },
+  {
+    "id": "ofac-funnull",
+    "url": "https://ofac.treasury.gov/recent-actions/20250529",
+    "expected_label": "sanctions",
+    "min_mentions": 1,
+    "notes": "Публичное санкционное уведомление OFAC."
+  }
+]

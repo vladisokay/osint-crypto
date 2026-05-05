@@ -1,0 +1,295 @@
+{
+  "manifest_path": "datasets\\demo\\open_web_validation_urls.json",
+  "total_targets": 6,
+  "matched_targets": 6,
+  "failed_targets": 0,
+  "rejected_targets": 0,
+  "labels_distribution": {
+    "donation": 10,
+    "sanctions": 49,
+    "unknown": 2
+  },
+  "domains_distribution": {
+    "ofac.treasury.gov": 3,
+    "www.givewell.org": 1,
+    "www.konscious.org": 1,
+    "www.yafarelief.org": 1
+  },
+  "results": [
+    {
+      "id": "givewell-donation",
+      "url": "https://www.givewell.org/about/donate/cryptocurrency/thank-you",
+      "final_url": "https://www.givewell.org/about/donate/cryptocurrency/thank-you",
+      "status": "ok",
+      "expected_label": "donation",
+      "min_mentions": 1,
+      "source_type": "html",
+      "status_code": 200,
+      "total_mentions": 5,
+      "predicted_labels": [
+        "donation",
+        "donation",
+        "donation",
+        "donation",
+        "donation"
+      ],
+      "matched": true,
+      "notes": "Публичная страница с адресами для пожертвований.",
+      "examples": [
+        {
+          "address": "3Jrros5wN2DR8pL8XoWbtRtYL6yjKRFR9y",
+          "network": "BTC",
+          "label": "donation",
+          "confidence": 0.74,
+          "evidence_text": "...l.org . Cryptocurrency Wallets Algorand (ALGO) F25AZYBYD4VOXXSPYUYNXY2P35VCUX6S322W44L2QZLVPWRLXLJRSN3KXY Bitcoin (BTC) 3Jrros5wN2DR8pL8XoWbtRtYL6yjKRFR9y Bitcoin Cash (BCH) qpc7rf2xpqyrhva5lnpeqtvmmds2hx56w5tmqrandz Cardano (ADA) addr1vx807gx82f9hr5d5nnpw500acj9xtvug8e95a0..."
+        },
+        {
+          "address": "0x4647c3b4c5ba4efa6d8197331de00c26ce36e8e6",
+          "network": "ETH",
+          "label": "donation",
+          "confidence": 0.74,
+          "evidence_text": "...rhva5lnpeqtvmmds2hx56w5tmqrandz Cardano (ADA) addr1vx807gx82f9hr5d5nnpw500acj9xtvug8e95a0d8rm40mpgzwn7j5 Ethereum (ETH) 0x4647c3b4c5ba4efa6d8197331de00c26ce36e8e6 Ethereum Classic (ETC) 0xc178bd9db5fa3e27f1eade52679ff77237762c5b Internet Computer (ICP) f6ed557c221f1ab75004f4f163c33..."
+        },
+        {
+          "address": "0xc178bd9db5fa3e27f1eade52679ff77237762c5b",
+          "network": "ETH",
+          "label": "donation",
+          "confidence": 0.74,
+          "evidence_text": "...5nnpw500acj9xtvug8e95a0d8rm40mpgzwn7j5 Ethereum (ETH) 0x4647c3b4c5ba4efa6d8197331de00c26ce36e8e6 Ethereum Classic (ETC) 0xc178bd9db5fa3e27f1eade52679ff77237762c5b Internet Computer (ICP) f6ed557c221f1ab75004f4f163c334f91b1afdd834e31e86353aaf45c9a9a4c9 Litecoin (LTC) MRWLXqB1VzsHxuB..."
+        }
+      ]
+    },
+    {
+      "id": "yafa-donation",
+      "url": "https://www.yafarelief.org/donation",
+      "final_url": "https://www.yafarelief.org/donation",
+      "status": "ok",
+      "expected_label": "donation",
+      "min_mentions": 1,
+      "source_type": "html",
+      "status_code": 200,
+      "total_mentions": 3,
+      "predicted_labels": [
+        "unknown",
+        "unknown",
+        "donation"
+      ],
+      "matched": true,
+      "notes": "Публичная страница благотворительного пожертвования.",
+      "examples": [
+        {
+          "address": "15mzDeN68GSwyHyCKXSr5k1rWppCU8FGwu",
+          "network": "BTC",
+          "label": "unknown",
+          "confidence": 0.1,
+          "evidence_text": "...Card Visa, Mastercard & more Yafa wallet address: FDFFziMoxQAKmoQmrazmr3KKZXjF2cZw49JCB4AAZni7 Bitcoin wallet address: 15mzDeN68GSwyHyCKXSr5k1rWppCU8FGwu ETH wallet address: 0x299163c766b6401fe2c572b329bf34c0e2bcd93a SOL Wallet address: Dt8NGgAPWwLToUbs6Ze7xVWLkPWQW9FgZjxY..."
+        },
+        {
+          "address": "0x299163c766b6401fe2c572b329bf34c0e2bcd93a",
+          "network": "ETH",
+          "label": "unknown",
+          "confidence": 0.1,
+          "evidence_text": "...ziMoxQAKmoQmrazmr3KKZXjF2cZw49JCB4AAZni7 Bitcoin wallet address: 15mzDeN68GSwyHyCKXSr5k1rWppCU8FGwu ETH wallet address: 0x299163c766b6401fe2c572b329bf34c0e2bcd93a SOL Wallet address: Dt8NGgAPWwLToUbs6Ze7xVWLkPWQW9FgZjxYbAbXWv9w USDT Wallet address: 0x0c22c718bec69dcb2aaaffe27665882..."
+        },
+        {
+          "address": "0x0c22c718bec69dcb2aaaffe276658827d771d720",
+          "network": "ETH",
+          "label": "donation",
+          "confidence": 0.74,
+          "evidence_text": "...766b6401fe2c572b329bf34c0e2bcd93a SOL Wallet address: Dt8NGgAPWwLToUbs6Ze7xVWLkPWQW9FgZjxYbAbXWv9w USDT Wallet address: 0x0c22c718bec69dcb2aaaffe276658827d771d720 Sponsor a Family Donate Now Feed a Family This Ramadan Donate Now Give Your Zakat This Ramadan | Yafa Relief Donate Now..."
+        }
+      ]
+    },
+    {
+      "id": "konscious-donation",
+      "url": "https://www.konscious.org/donatecrypto",
+      "final_url": "https://www.konscious.org/donatecrypto",
+      "status": "ok",
+      "expected_label": "donation",
+      "min_mentions": 1,
+      "source_type": "html",
+      "status_code": 200,
+      "total_mentions": 4,
+      "predicted_labels": [
+        "donation",
+        "donation",
+        "donation",
+        "donation"
+      ],
+      "matched": true,
+      "notes": "Публичная страница с криптовалютными адресами для пожертвований.",
+      "examples": [
+        {
+          "address": "1MASSFhtQTB1XcaLzkL8MwyFCKV41H2Lsm",
+          "network": "BTC",
+          "label": "donation",
+          "confidence": 0.74,
+          "evidence_text": "...H RESOURCES FOR EDUCATORS More Use tab to navigate through the menu items. Page Title Bitcoin BITCOIN Wallet Address: ​ 1MASSFhtQTB1XcaLzkL8MwyFCKV41H2Lsm ethereum ETHEREUM Wallet Address: ​ 0x2a93f4A0A9108f38BD4A1d40a3171B34dD858Deb Cardano CARDANO Wallet Address: ​ addr1q..."
+        },
+        {
+          "address": "0x2a93f4A0A9108f38BD4A1d40a3171B34dD858Deb",
+          "network": "ETH",
+          "label": "donation",
+          "confidence": 0.74,
+          "evidence_text": "...ms. Page Title Bitcoin BITCOIN Wallet Address: ​ 1MASSFhtQTB1XcaLzkL8MwyFCKV41H2Lsm ethereum ETHEREUM Wallet Address: ​ 0x2a93f4A0A9108f38BD4A1d40a3171B34dD858Deb Cardano CARDANO Wallet Address: ​ addr1q988f40zr76rtmuej2t8a98h2dct8qsx24njajzrk80lmrzwwn27y8a5xhheny5k0620w5mskwpqv4t8..."
+        },
+        {
+          "address": "1MASSFhtQTB1XcaLzkL8MwyFCKV41H2Lsm",
+          "network": "BTC",
+          "label": "donation",
+          "confidence": 0.74,
+          "evidence_text": "...subject crypto to receive a tax receipt. What are the KYDS crypto wallet addresses? ​ Bitcoin BITCOIN Wallet Address: ​ 1MASSFhtQTB1XcaLzkL8MwyFCKV41H2Lsm ethereum ETHEREUM Wallet Address: ​ 0x2a93f4A0A9108f38BD4A1d40a3171B34dD858Deb Cardano CARDANO Wallet Address: ​ addr1q..."
+        }
+      ]
+    },
+    {
+      "id": "ofac-tornado-cash",
+      "url": "https://ofac.treasury.gov/recent-actions/20220808",
+      "final_url": "https://ofac.treasury.gov/recent-actions/20220808",
+      "status": "ok",
+      "expected_label": "sanctions",
+      "min_mentions": 1,
+      "source_type": "html",
+      "status_code": 200,
+      "total_mentions": 45,
+      "predicted_labels": [
+        "sanctions",
+        "sanctions",
+        "sanctions",
+        "sanctions",
+        "sanctions",
+        "sanctions",
+        "sanctions",
+        "sanctions",
+        "sanctions",
+        "sanctions",
+        "sanctions",
+        "sanctions",
+        "sanctions",
+        "sanctions",
+        "sanctions",
+        "sanctions",
+        "sanctions",
+        "sanctions",
+        "sanctions",
+        "sanctions",
+        "sanctions",
+        "sanctions",
+        "sanctions",
+        "sanctions",
+        "sanctions",
+        "sanctions",
+        "sanctions",
+        "sanctions",
+        "sanctions",
+        "sanctions",
+        "sanctions",
+        "sanctions",
+        "sanctions",
+        "sanctions",
+        "sanctions",
+        "sanctions",
+        "sanctions",
+        "sanctions",
+        "sanctions",
+        "sanctions",
+        "sanctions",
+        "sanctions",
+        "sanctions",
+        "sanctions",
+        "sanctions"
+      ],
+      "matched": true,
+      "notes": "Публичное санкционное уведомление OFAC.",
+      "examples": [
+        {
+          "address": "0x8589427373D6D84E98730D7795D8f6f8731FDA16",
+          "network": "ETH",
+          "label": "sanctions",
+          "confidence": 0.92,
+          "evidence_text": "...NADO CASH (a.k.a. TORNADO CASH CLASSIC; a.k.a. TORNADO CASH NOVA); Website tornado.cash; Digital Currency Address - ETH 0x8589427373D6D84E98730D7795D8f6f8731FDA16; alt. Digital Currency Address - ETH 0x722122dF12D4e14e13Ac3b6895a86e84145b6967; alt. Digital Currency Address - ETH 0x..."
+        },
+        {
+          "address": "0x722122dF12D4e14e13Ac3b6895a86e84145b6967",
+          "network": "ETH",
+          "label": "sanctions",
+          "confidence": 0.92,
+          "evidence_text": "...do.cash; Digital Currency Address - ETH 0x8589427373D6D84E98730D7795D8f6f8731FDA16; alt. Digital Currency Address - ETH 0x722122dF12D4e14e13Ac3b6895a86e84145b6967; alt. Digital Currency Address - ETH 0xDD4c48C0B24039969fC16D1cdF626eaB821d3384; alt. Digital Currency Address - ETH 0x..."
+        },
+        {
+          "address": "0xDD4c48C0B24039969fC16D1cdF626eaB821d3384",
+          "network": "ETH",
+          "label": "sanctions",
+          "confidence": 0.92,
+          "evidence_text": "...16; alt. Digital Currency Address - ETH 0x722122dF12D4e14e13Ac3b6895a86e84145b6967; alt. Digital Currency Address - ETH 0xDD4c48C0B24039969fC16D1cdF626eaB821d3384; alt. Digital Currency Address - ETH 0xd90e2f925DA726b50C4Ed8D0Fb90Ad053324F31b; alt. Digital Currency Address - ETH 0x..."
+        }
+      ]
+    },
+    {
+      "id": "ofac-iran-network",
+      "url": "https://ofac.treasury.gov/recent-actions/20250916",
+      "final_url": "https://ofac.treasury.gov/recent-actions/20250916",
+      "status": "ok",
+      "expected_label": "sanctions",
+      "min_mentions": 1,
+      "source_type": "html",
+      "status_code": 200,
+      "total_mentions": 3,
+      "predicted_labels": [
+        "sanctions",
+        "sanctions",
+        "sanctions"
+      ],
+      "matched": true,
+      "notes": "Публичное санкционное уведомление OFAC.",
+      "examples": [
+        {
+          "address": "0xe3d35f68383732649669aa990832e017340dbca5",
+          "network": "ETH",
+          "label": "sanctions",
+          "confidence": 0.92,
+          "evidence_text": "...United Arab Emirates; DOB 31 Dec 1971; POB Tehran, Iran; nationality Iran; Gender Male; Digital Currency Address - ETH 0xe3d35f68383732649669aa990832e017340dbca5; alt. Digital Currency Address - ETH 0x532b77b33a040587e9fd1800088225f99b8b0e8a; Secondary sanctions risk: section 1(b)..."
+        },
+        {
+          "address": "0x532b77b33a040587e9fd1800088225f99b8b0e8a",
+          "network": "ETH",
+          "label": "sanctions",
+          "confidence": 0.92,
+          "evidence_text": "...er Male; Digital Currency Address - ETH 0xe3d35f68383732649669aa990832e017340dbca5; alt. Digital Currency Address - ETH 0x532b77b33a040587e9fd1800088225f99b8b0e8a; Secondary sanctions risk: section 1(b) of Executive Order 13224, as amended by Executive Order 13886; Digital Currency..."
+        },
+        {
+          "address": "0xdb2720ebad55399117ddb4c4a4afd9a4ccada8fe",
+          "network": "ETH",
+          "label": "sanctions",
+          "confidence": 0.92,
+          "evidence_text": "...United Arab Emirates; DOB 26 Dec 1983; POB Tehran, Iran; nationality Iran; Gender Male; Digital Currency Address - ETH 0xdb2720ebad55399117ddb4c4a4afd9a4ccada8fe; Secondary sanctions risk: section 1(b) of Executive Order 13224, as amended by Executive Order 13886; Digital Currency..."
+        }
+      ]
+    },
+    {
+      "id": "ofac-funnull",
+      "url": "https://ofac.treasury.gov/recent-actions/20250529",
+      "final_url": "https://ofac.treasury.gov/recent-actions/20250529",
+      "status": "ok",
+      "expected_label": "sanctions",
+      "min_mentions": 1,
+      "source_type": "html",
+      "status_code": 200,
+      "total_mentions": 1,
+      "predicted_labels": [
+        "sanctions"
+      ],
+      "matched": true,
+      "notes": "Публичное санкционное уведомление OFAC.",
+      "examples": [
+        {
+          "address": "0xd5ED34b52AC4ab84d8FA8A231a3218bbF01Ed510",
+          "network": "ETH",
+          "label": "sanctions",
+          "confidence": 0.92,
+          "evidence_text": "...nnull.io; alt. Website funnull.com; alt. Website funnull.app; alt. Website funnull.buzz; Digital Currency Address - ETH 0xd5ED34b52AC4ab84d8FA8A231a3218bbF01Ed510; Organization Established Date 07 Sep 2021; Organization Type: Other information technology and computer service activi..."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,163 @@
+[
+  {
+    "id": "givewell-donation",
+    "url": "https://www.givewell.org/about/donate/cryptocurrency/thank-you",
+    "expected_label": "donation",
+    "min_mentions": 1,
+    "notes": "Публичная страница с криптовалютными адресами для пожертвований."
+  },
+  {
+    "id": "mercy-corps-donation",
+    "url": "https://www.mercycorps.org/digital-currency/select-currency",
+    "expected_label": "donation",
+    "min_mentions": 1,
+    "notes": "Публичная страница с адресами для пожертвований в BTC и ETH."
+  },
+  {
+    "id": "live-action-donation",
+    "url": "https://www.liveaction.org/donate-crypto",
+    "expected_label": "donation",
+    "min_mentions": 1,
+    "notes": "Публичная страница с криптовалютными адресами для пожертвований."
+  },
+  {
+    "id": "pulse-life-donation",
+    "url": "https://pulseforlife.org/crypto-currency/",
+    "expected_label": "donation",
+    "min_mentions": 1,
+    "notes": "Публичная страница с адресами BTC и ETH для пожертвований."
+  },
+  {
+    "id": "last-door-donation",
+    "url": "https://lastdoor.org/donate/ethereum-donations/",
+    "expected_label": "donation",
+    "min_mentions": 1,
+    "notes": "Публичная страница с ETH-адресом для пожертвований."
+  },
+  {
+    "id": "human-needs-donation",
+    "url": "https://www.humanneedsproject.org/donate",
+    "expected_label": "donation",
+    "min_mentions": 1,
+    "notes": "Публичная страница с набором адресов для пожертвований."
+  },
+  {
+    "id": "konscious-donation",
+    "url": "https://www.konscious.org/donatecrypto",
+    "expected_label": "donation",
+    "min_mentions": 1,
+    "notes": "Публичная страница с адресами BTC и ETH для пожертвований."
+  },
+  {
+    "id": "yafa-donation",
+    "url": "https://www.yafarelief.org/donation",
+    "expected_label": "donation",
+    "min_mentions": 1,
+    "notes": "Публичная страница благотворительных пожертвований."
+  },
+  {
+    "id": "bmi-donation",
+    "url": "https://bibleministriesinternational.org/donate-crypto",
+    "expected_label": "donation",
+    "min_mentions": 1,
+    "notes": "Публичная страница с несколькими криптовалютными адресами."
+  },
+  {
+    "id": "boomerang-donation",
+    "url": "https://boomerangchurch.org/givecrypto/",
+    "expected_label": "donation",
+    "min_mentions": 1,
+    "notes": "Публичная страница с большим числом криптовалютных адресов для пожертвований."
+  },
+  {
+    "id": "darnychany-donation",
+    "url": "https://darnychany.org/",
+    "expected_label": "donation",
+    "min_mentions": 1,
+    "notes": "Публичная страница с адресами BTC и ETH для благотворительных переводов."
+  },
+  {
+    "id": "role-model-donation",
+    "url": "https://www.rolemodelformankind.org/donation",
+    "expected_label": "donation",
+    "min_mentions": 1,
+    "notes": "Публичная страница с несколькими криптовалютными адресами для поддержки проекта."
+  },
+  {
+    "id": "ofac-tornado-cash",
+    "url": "https://ofac.treasury.gov/recent-actions/20220808",
+    "expected_label": "sanctions",
+    "min_mentions": 1,
+    "notes": "Публичное санкционное уведомление OFAC."
+  },
+  {
+    "id": "ofac-iran-network",
+    "url": "https://ofac.treasury.gov/recent-actions/20250916",
+    "expected_label": "sanctions",
+    "min_mentions": 1,
+    "notes": "Публичное санкционное уведомление OFAC."
+  },
+  {
+    "id": "ofac-funnull",
+    "url": "https://ofac.treasury.gov/recent-actions/20250529",
+    "expected_label": "sanctions",
+    "min_mentions": 1,
+    "notes": "Публичное санкционное уведомление OFAC."
+  },
+  {
+    "id": "ofac-russian-cyber-2020",
+    "url": "https://ofac.treasury.gov/recent-actions/20200916",
+    "expected_label": "sanctions",
+    "min_mentions": 1,
+    "notes": "Публичное санкционное уведомление OFAC."
+  },
+  {
+    "id": "ofac-cyber-2024-02",
+    "url": "https://ofac.treasury.gov/recent-actions/20240220",
+    "expected_label": "sanctions",
+    "min_mentions": 1,
+    "notes": "Публичное санкционное уведомление OFAC."
+  },
+  {
+    "id": "ofac-cyber-2024-05",
+    "url": "https://ofac.treasury.gov/recent-actions/20240528_33",
+    "expected_label": "sanctions",
+    "min_mentions": 1,
+    "notes": "Публичное санкционное уведомление OFAC."
+  },
+  {
+    "id": "ofac-russian-exchange-2024",
+    "url": "https://ofac.treasury.gov/recent-actions/20240926",
+    "expected_label": "sanctions",
+    "min_mentions": 1,
+    "notes": "Публичное санкционное уведомление OFAC."
+  },
+  {
+    "id": "ofac-exchange-2025",
+    "url": "https://ofac.treasury.gov/recent-actions/20250814",
+    "expected_label": "sanctions",
+    "min_mentions": 1,
+    "notes": "Публичное санкционное уведомление OFAC."
+  },
+  {
+    "id": "ofac-removal-2025",
+    "url": "https://ofac.treasury.gov/recent-actions/20250321",
+    "expected_label": "sanctions",
+    "min_mentions": 1,
+    "notes": "Публичное уведомление OFAC с цифровыми адресами."
+  },
+  {
+    "id": "ofac-north-korea-2026",
+    "url": "https://ofac.treasury.gov/recent-actions/20260312",
+    "expected_label": "sanctions",
+    "min_mentions": 1,
+    "notes": "Публичное санкционное уведомление OFAC."
+  },
+  {
+    "id": "ofac-ransomware-advisory-2021",
+    "url": "https://ofac.treasury.gov/recent-actions/20210921",
+    "expected_label": "sanctions",
+    "min_mentions": 1,
+    "notes": "Публичное уведомление OFAC с цифровыми адресами и санкционным контекстом."
+  }
+]

@@ -1,0 +1,4 @@
+# Demo URL list for crawler-related tests and examples
+https://example.org/post
+https://example.org/incident
+

@@ -1,0 +1,160 @@
+{
+  "generated_at": "2026-05-05T14:23:16.255578+00:00",
+  "baseline_model": {
+    "dataset_path": "datasets\\processed\\baseline_contexts.jsonl",
+    "train_size": 9,
+    "test_size": 9,
+    "prediction_repetitions": 25,
+    "accuracy": 0.4444444444444444,
+    "macro_f1": 0.34074074074074073,
+    "coverage": 1.0,
+    "train_time_sec": 0.003315199999633478,
+    "prediction_avg_ms": 0.24796400015475228,
+    "prediction_p95_ms": 0.3431000004638918,
+    "prediction_ms_per_sample": 0.027551555572750255,
+    "classes": [
+      "donation",
+      "exchange",
+      "gambling",
+      "mining",
+      "ransomware",
+      "sanctions",
+      "scam",
+      "stolen",
+      "unknown"
+    ],
+    "per_class": {
+      "donation": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 1
+      },
+      "exchange": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 1
+      },
+      "gambling": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 1
+      },
+      "mining": {
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6666666666666666,
+        "support": 1
+      },
+      "ransomware": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 1
+      },
+      "sanctions": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 1
+      },
+      "scam": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 1
+      },
+      "stolen": {
+        "precision": 0.25,
+        "recall": 1.0,
+        "f1": 0.4,
+        "support": 1
+      },
+      "unknown": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 1
+      }
+    }
+  },
+  "pipeline": {
+    "dataset_path": "datasets\\demo\\sample_contexts.jsonl",
+    "total_records": 18,
+    "matched_records": 18,
+    "match_rate": 1.0,
+    "total_mentions": 18,
+    "predicted_distribution": {
+      "donation": 2,
+      "exchange": 2,
+      "gambling": 2,
+      "mining": 2,
+      "ransomware": 2,
+      "sanctions": 2,
+      "scam": 2,
+      "stolen": 2,
+      "unknown": 2
+    },
+    "extract_avg_ms": 0.0083722217014939,
+    "extract_p95_ms": 0.03389999983482994,
+    "build_mentions_avg_ms": 0.01755555563755075,
+    "build_mentions_p95_ms": 0.05169999712961726,
+    "labeling_avg_ms": 0.008627777788206004,
+    "labeling_p95_ms": 0.02519999907235615,
+    "full_pipeline_avg_ms": 0.03495555534350893,
+    "full_pipeline_p95_ms": 0.11180000001331791
+  },
+  "api": {
+    "storage_mode": "disabled",
+    "score_iterations": 10,
+    "metrics_iterations": 5,
+    "score_avg_ms": 0.8930599993618671,
+    "score_p95_ms": 2.118799999152543,
+    "metrics_summary_avg_ms": 1.1951800013775937,
+    "metrics_summary_p95_ms": 1.6154000004462432,
+    "storage_breakdown_avg_ms": 0.6005200004437938,
+    "storage_breakdown_p95_ms": 0.7842000013624784
+  },
+  "storage": {
+    "storage_backend": "isolated_sqlite",
+    "dataset_path": "datasets\\demo\\sample_contexts.jsonl",
+    "records_persisted": 5,
+    "persist_score_avg_ms": 11.02163999894401,
+    "persist_score_p95_ms": 22.937599998840597,
+    "summary_read_avg_ms": 2.176999999937834,
+    "summary_read_p95_ms": 4.530100002739346,
+    "total_pages": 5,
+    "total_contexts": 5,
+    "unique_addresses": 5
+  },
+  "crawl": {
+    "iterations": 5,
+    "fixture_url_count": 4,
+    "filtering_avg_ms": 0.015100000746315345,
+    "filtering_p95_ms": 0.02800000220304355,
+    "processing_avg_ms": 0.0693599991791416,
+    "processing_p95_ms": 0.11929999891435727,
+    "requested_urls": 4,
+    "accepted_urls": 3,
+    "rejected_urls": 1,
+    "fetched_pages": 2,
+    "failed_urls": 1,
+    "pages_with_mentions": 1,
+    "pages_without_mentions": 1,
+    "total_mentions": 1,
+    "labels_distribution": {
+      "scam": 1
+    },
+    "networks_distribution": {
+      "ETH": 1
+    },
+    "rejection_reasons_distribution": {
+      "Unsupported URL scheme: ftp": 1
+    },
+    "failure_reasons_distribution": {
+      "HTTP 404": 1
+    }
+  }
+}

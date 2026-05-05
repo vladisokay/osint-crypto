@@ -1,0 +1,22 @@
+{
+  "sources": [
+    {
+      "name": "Замените на одобренный RSS feed",
+      "kind": "rss",
+      "url": "https://example.org/feed.xml",
+      "allow_domains": [
+        "example.org"
+      ],
+      "enabled": false
+    },
+    {
+      "name": "Замените на одобренный Atom feed",
+      "kind": "rss",
+      "url": "https://news.example.net/atom.xml",
+      "allow_domains": [
+        "news.example.net"
+      ],
+      "enabled": false
+    }
+  ]
+}

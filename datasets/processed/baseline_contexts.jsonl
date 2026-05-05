@@ -1,0 +1,19 @@
+{"id":"scam-train-1","text":"Researchers tied this wallet to a phishing scam that impersonated an exchange support desk.","label":"scam","source_url":"https://processed.example/scam/train","source_type":"text"}
+{"id":"scam-test-2","text":"Victims reported fraud after transferring funds to the advertised recovery wallet.","label":"scam","source_url":"https://processed.example/scam/test","source_type":"text"}
+{"id":"stolen-train-1","text":"Investigators said the address received stolen funds after a wallet theft.","label":"stolen","source_url":"https://processed.example/stolen/train","source_type":"text"}
+{"id":"stolen-test-2","text":"Analysts traced theft proceeds into the drained wallet cluster.","label":"stolen","source_url":"https://processed.example/stolen/test","source_type":"text"}
+{"id":"ransomware-train-1","text":"The ransomware note instructed victims to send payment before the decrypt tool would be released.","label":"ransomware","source_url":"https://processed.example/ransomware/train","source_type":"text"}
+{"id":"ransomware-test-2","text":"Malware operators demanded payment through the listed wallet as part of the ransomware campaign.","label":"ransomware","source_url":"https://processed.example/ransomware/test","source_type":"text"}
+{"id":"sanctions-train-1","text":"Compliance teams marked the wallet as sanctioned under the OFAC SDN list.","label":"sanctions","source_url":"https://processed.example/sanctions/train","source_type":"text"}
+{"id":"sanctions-test-2","text":"The blocked address appeared in a sanctions list update for compliance monitoring.","label":"sanctions","source_url":"https://processed.example/sanctions/test","source_type":"text"}
+{"id":"exchange-train-1","text":"Customers use this deposit wallet on the exchange before requesting withdrawal.","label":"exchange","source_url":"https://processed.example/exchange/train","source_type":"text"}
+{"id":"exchange-test-2","text":"The trading platform published a hot wallet for exchange deposits.","label":"exchange","source_url":"https://processed.example/exchange/test","source_type":"text"}
+{"id":"donation-train-1","text":"Support us by sending a donation to the community fundraiser wallet.","label":"donation","source_url":"https://processed.example/donation/train","source_type":"text"}
+{"id":"donation-test-2","text":"The charity campaign asked supporters to donate through the listed address.","label":"donation","source_url":"https://processed.example/donation/test","source_type":"text"}
+{"id":"mining-train-1","text":"The mining pool payout was scheduled for the miner wallet after the hashrate report.","label":"mining","source_url":"https://processed.example/mining/train","source_type":"text"}
+{"id":"mining-test-2","text":"Pool operators referenced this wallet in the mining payout dashboard.","label":"mining","source_url":"https://processed.example/mining/test","source_type":"text"}
+{"id":"gambling-train-1","text":"Players place a bet through the gambling wallet on the casino portal.","label":"gambling","source_url":"https://processed.example/gambling/train","source_type":"text"}
+{"id":"gambling-test-2","text":"The sportsbook credited betting funds to the listed casino address.","label":"gambling","source_url":"https://processed.example/gambling/test","source_type":"text"}
+{"id":"unknown-train-1","text":"Researchers observed the wallet in a neutral blockchain discussion with no clear category.","label":"unknown","source_url":"https://processed.example/unknown/train","source_type":"text"}
+{"id":"unknown-test-2","text":"The address appeared in a generic wallet compatibility thread without suspicious context.","label":"unknown","source_url":"https://processed.example/unknown/test","source_type":"text"}
+

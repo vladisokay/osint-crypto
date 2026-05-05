@@ -1,0 +1,4 @@
+# Synthetic fixture URL list for the minimal crawler.
+# Replace or extend these with allowed open sources for manual runs.
+https://example.org/
+https://www.iana.org/domains/reserved

@@ -1,0 +1,21 @@
+{
+  "seed_url": "https://fixture.example/index.html",
+  "allow_domains": ["fixture.example"],
+  "max_depth": 2,
+  "expected": {
+    "fetched_pages": 5,
+    "pages_with_mentions": 3,
+    "total_mentions": 3,
+    "duplicate_urls_skipped": 2,
+    "rejected_reasons": [
+      "Blocked non-HTML resource extension: .pdf",
+      "Domain `blocked.example` is not in the crawl allowlist",
+      "Blocked sensitive path pattern: /login"
+    ],
+    "labels_distribution": {
+      "scam": 1,
+      "donation": 1,
+      "sanctions": 1
+    }
+  }
+}

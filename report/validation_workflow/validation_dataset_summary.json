@@ -1,0 +1,98 @@
+{
+  "total_datasets": 4,
+  "total_records": 69,
+  "zero_mention_cases": 3,
+  "labels_distribution": {
+    "donation": 13,
+    "exchange": 6,
+    "gambling": 5,
+    "mining": 6,
+    "no_label_expected": 3,
+    "ransomware": 6,
+    "sanctions": 12,
+    "scam": 6,
+    "stolen": 5,
+    "unknown": 7
+  },
+  "source_type_distribution": {
+    "html": 16,
+    "text": 53
+  },
+  "datasets": [
+    {
+      "dataset_path": "datasets\\demo\\sample_contexts.jsonl",
+      "total_records": 18,
+      "labels_distribution": {
+        "donation": 2,
+        "exchange": 2,
+        "gambling": 2,
+        "mining": 2,
+        "ransomware": 2,
+        "sanctions": 2,
+        "scam": 2,
+        "stolen": 2,
+        "unknown": 2
+      },
+      "source_type_distribution": {
+        "html": 4,
+        "text": 14
+      },
+      "zero_mention_cases": 0,
+      "multi_mention_cases": 0
+    },
+    {
+      "dataset_path": "datasets\\demo\\extended_contexts.jsonl",
+      "total_records": 27,
+      "labels_distribution": {
+        "donation": 3,
+        "exchange": 3,
+        "gambling": 3,
+        "mining": 3,
+        "ransomware": 3,
+        "sanctions": 3,
+        "scam": 3,
+        "stolen": 3,
+        "unknown": 3
+      },
+      "source_type_distribution": {
+        "html": 9,
+        "text": 18
+      },
+      "zero_mention_cases": 0,
+      "multi_mention_cases": 0
+    },
+    {
+      "dataset_path": "datasets\\demo\\edge_cases.jsonl",
+      "total_records": 12,
+      "labels_distribution": {
+        "donation": 2,
+        "exchange": 1,
+        "mining": 1,
+        "no_label_expected": 3,
+        "ransomware": 1,
+        "sanctions": 1,
+        "scam": 1,
+        "unknown": 2
+      },
+      "source_type_distribution": {
+        "html": 3,
+        "text": 9
+      },
+      "zero_mention_cases": 3,
+      "multi_mention_cases": 3
+    },
+    {
+      "dataset_path": "datasets\\demo\\open_web_validation_contexts.jsonl",
+      "total_records": 12,
+      "labels_distribution": {
+        "donation": 6,
+        "sanctions": 6
+      },
+      "source_type_distribution": {
+        "text": 12
+      },
+      "zero_mention_cases": 0,
+      "multi_mention_cases": 0
+    }
+  ]
+}

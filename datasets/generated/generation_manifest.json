@@ -1,0 +1,46 @@
+{
+  "output_dir": "datasets\\generated",
+  "validation_dataset": {
+    "path": "datasets\\generated\\validation_contexts_large.jsonl",
+    "total_records": 405,
+    "labels_distribution": {
+      "donation": 45,
+      "exchange": 45,
+      "gambling": 45,
+      "mining": 45,
+      "ransomware": 45,
+      "sanctions": 45,
+      "scam": 45,
+      "stolen": 45,
+      "unknown": 45
+    }
+  },
+  "edge_case_dataset": {
+    "path": "datasets\\generated\\edge_cases_large.jsonl",
+    "total_records": 270,
+    "scenario_distribution": {
+      "no_address": 67,
+      "invalid_address_like": 67,
+      "unknown_with_valid_address": 67,
+      "multi_donation": 33,
+      "multi_sanctions": 36
+    },
+    "zero_mention_cases": 134,
+    "multi_mention_cases": 69
+  },
+  "classifier_dataset": {
+    "path": "datasets\\generated\\classifier_contexts_large.jsonl",
+    "total_records": 540,
+    "labels_distribution": {
+      "donation": 60,
+      "exchange": 60,
+      "gambling": 60,
+      "mining": 60,
+      "ransomware": 60,
+      "sanctions": 60,
+      "scam": 60,
+      "stolen": 60,
+      "unknown": 60
+    }
+  }
+}

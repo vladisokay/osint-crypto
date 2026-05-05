@@ -1,0 +1,68 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "osint-crypto-labeling"
+version = "0.1.0"
+description = "OSINT prototype for automatic crypto-address labeling from internet mentions."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [
+  { name = "Bachelor Thesis Project" }
+]
+dependencies = [
+  "alembic>=1.13,<2.0",
+  "fastapi>=0.115,<1.0",
+  "httpx>=0.27,<1.0",
+  "joblib>=1.4,<2.0",
+  "pydantic>=2.7,<3.0",
+  "psycopg[binary]>=3.2,<4.0",
+  "scikit-learn>=1.5,<2.0",
+  "sqlalchemy>=2.0,<3.0",
+  "typer>=0.12,<1.0",
+  "uvicorn>=0.30,<1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.2,<9.0",
+  "ruff>=0.6,<1.0",
+]
+
+[project.scripts]
+osint-label = "cli.main:app"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+include = [
+  "api",
+  "classifier",
+  "cli",
+  "contexts",
+  "crawler",
+  "extractors",
+  "labeling",
+  "report",
+  "storage",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = false
+line-ending = "lf"
