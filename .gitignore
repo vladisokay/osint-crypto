@@ -32,6 +32,7 @@ datasets/raw/*
 !datasets/raw/README.md
 
 report/presentation_build/previews*/
+report/presentation_build/*.png
 report/osint_crypto_vkr_defense.pptx
 report/osint_crypto_vkr_defense_speaker_notes.md
 report/presentation_build/build_osint_crypto_deck.mjs

@@ -41,16 +41,16 @@ def test_generate_benchmark_reports_writes_json_and_markdown(tmp_path: Path) -> 
     assert payload["api"]["score_avg_ms"] >= 0
     assert payload["crawl"]["processing_avg_ms"] >= 0
     assert payload["storage"]["persist_score_avg_ms"] >= 0
-    assert "# Project Benchmark Report" in markdown
-    assert "## Baseline Model Benchmark" in markdown
-    assert "## Pipeline Benchmark" in markdown
-    assert "## API Benchmark" in markdown
-    assert "## Crawl Benchmark" in markdown
-    assert "## Storage Benchmark" in markdown
-    assert "# Thesis Metrics Summary" in thesis_metrics
-    assert "## Quantitative Summary Table" in thesis_metrics
-    assert "# Defense Metrics" in defense_metrics
-    assert "## Key Numbers" in defense_metrics
+    assert "# Отчет по замерам" in markdown
+    assert "## Базовая модель" in markdown
+    assert "## Локальный путь обработки" in markdown
+    assert "## API" in markdown
+    assert "## Обход" in markdown
+    assert "## Хранилище" in markdown
+    assert "# Метрики для ВКР" in thesis_metrics
+    assert "## Сводная таблица" in thesis_metrics
+    assert "# Метрики для защиты" in defense_metrics
+    assert "## Основные числа" in defense_metrics
 
 
 def test_build_benchmark_markdown_includes_limitations_section() -> None:
@@ -62,8 +62,8 @@ def test_build_benchmark_markdown_includes_limitations_section() -> None:
 
     markdown = build_benchmark_markdown(payload)
 
-    assert "## Limitations" in markdown
-    assert "storage disabled" in markdown
+    assert "## Ограничения" in markdown
+    assert "без постоянного хранилища" in markdown
 
 
 def test_build_thesis_metrics_markdown_includes_interpretation_section() -> None:
@@ -75,8 +75,8 @@ def test_build_thesis_metrics_markdown_includes_interpretation_section() -> None
 
     markdown = build_thesis_metrics_markdown(payload)
 
-    assert "## Suggested Thesis Interpretation" in markdown
-    assert "| Baseline model | Accuracy |" in markdown
+    assert "## Интерпретация" in markdown
+    assert "| Базовая модель | Точность |" in markdown
 
 
 def test_build_defense_metrics_markdown_is_compact_and_slide_friendly() -> None:
@@ -88,6 +88,6 @@ def test_build_defense_metrics_markdown_is_compact_and_slide_friendly() -> None:
 
     markdown = build_defense_metrics_markdown(payload)
 
-    assert "## Key Numbers" in markdown
-    assert "## Defense Framing" in markdown
-    assert "Accuracy:" in markdown
+    assert "## Основные числа" in markdown
+    assert "## Формулировка для защиты" in markdown
+    assert "Точность:" in markdown

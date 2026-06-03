@@ -1704,19 +1704,19 @@ def test_crawl_run_export_writes_markdown_summary(
     assert output_path.exists() is True
     content = output_path.read_text(encoding="utf-8")
     assert payload["run"]["id"] == run_id
-    assert "# Site Crawl Run" in content
-    assert "- Seed URLs: https://example.org/start" in content
-    assert "- Storage-skipped existing URLs: 2" in content
-    assert "- Total mentions: 2" in content
-    assert '- Labels distribution: {"scam": 1, "unknown": 1}' in content
-    assert '- Networks distribution: {"BTC": 1, "ETH": 1}' in content
-    assert "## Page Trace" in content
+    assert "# Запуск обхода сайта" in content
+    assert "- Стартовые ссылки: https://example.org/start" in content
+    assert "- Пропущенных уже сохраненных ссылок: 2" in content
+    assert "- Найденных упоминаний: 2" in content
+    assert '- Распределение меток: {"scam": 1, "unknown": 1}' in content
+    assert '- Распределение сетей: {"BTC": 1, "ETH": 1}' in content
+    assert "## Страницы" in content
     assert "https://example.org/start" in content
-    assert "## Failure Trace" in content
+    assert "## Ошибки загрузки" in content
     assert "https://example.org/fail" in content
-    assert "## Rejection Trace" in content
+    assert "## Отклоненные ссылки" in content
     assert "https://blocked.example/post" in content
-    assert "## Evidence Examples" in content
+    assert "## Примеры подтверждающих фрагментов" in content
     assert "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" in content
 
 

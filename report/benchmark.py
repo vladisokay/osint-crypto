@@ -53,6 +53,18 @@ def _average(values: list[float]) -> float:
     return float(sum(values) / len(values))
 
 
+def _format_api_storage_mode(mode: str) -> str:
+    return {
+        "disabled": "отключено",
+    }.get(mode, mode)
+
+
+def _format_storage_backend(backend: str) -> str:
+    return {
+        "isolated_sqlite": "временная SQLite",
+    }.get(backend, backend)
+
+
 def benchmark_model(
     *,
     dataset_path: Path = DEFAULT_DATASET_PATH,
@@ -446,41 +458,41 @@ def build_benchmark_markdown(payload: dict[str, object]) -> str:
     crawl = payload["crawl"]
 
     lines = [
-        "# Project Benchmark Report",
+        "# Отчет по замерам",
         "",
-        f"Generated at: {payload['generated_at']}",
+        f"Сформировано: {payload['generated_at']}",
         "",
-        "## Scope",
+        "## Что измерялось",
         "",
         (
-            "- Benchmark suite covers the current baseline model, "
-            "local scoring pipeline, and in-process API."
+            "- Замеры охватывают базовую модель, локальный путь обработки "
+            "и API внутри процесса."
         ),
         (
-            "- API latencies are measured with storage disabled "
-            "to keep the run deterministic and migration-free."
+            "- API измеряется без постоянного хранилища, чтобы запуск был "
+            "детерминированным и не зависел от миграций."
         ),
         (
-            "- Results are suitable for thesis discussion of time "
-            "characteristics, not for internet-scale performance claims."
+            "- Результаты подходят для описания локальных временных характеристик, "
+            "но не для заявлений о производительности на масштабе интернета."
         ),
         "",
-        "## Baseline Model Benchmark",
+        "## Базовая модель",
         "",
-        f"- Dataset: {model['dataset_path']}",
-        f"- Train size: {model['train_size']}",
-        f"- Test size: {model['test_size']}",
-        f"- Accuracy: {model['accuracy']:.3f}",
-        f"- Macro F1: {model['macro_f1']:.3f}",
-        f"- Coverage: {model['coverage']:.3f}",
-        f"- Train time (s): {model['train_time_sec']:.4f}",
-        f"- Prediction avg (ms): {model['prediction_avg_ms']:.4f}",
-        f"- Prediction p95 (ms): {model['prediction_p95_ms']:.4f}",
-        f"- Prediction per sample (ms): {model['prediction_ms_per_sample']:.4f}",
+        f"- Набор данных: {model['dataset_path']}",
+        f"- Обучающих записей: {model['train_size']}",
+        f"- Проверочных записей: {model['test_size']}",
+        f"- Точность: {model['accuracy']:.3f}",
+        f"- Средний F1: {model['macro_f1']:.3f}",
+        f"- Покрытие: {model['coverage']:.3f}",
+        f"- Время обучения, с: {model['train_time_sec']:.4f}",
+        f"- Среднее время прогноза, мс: {model['prediction_avg_ms']:.4f}",
+        f"- 95-й процентиль времени прогноза, мс: {model['prediction_p95_ms']:.4f}",
+        f"- Время прогноза на один пример, мс: {model['prediction_ms_per_sample']:.4f}",
         "",
-        "### Per-Class Metrics",
+        "### Метрики по категориям",
         "",
-        "| Label | Precision | Recall | F1 | Support |",
+        "| Метка | Точность | Полнота | F1 | Поддержка |",
         "| --- | ---: | ---: | ---: | ---: |",
     ]
 
@@ -498,25 +510,25 @@ def build_benchmark_markdown(payload: dict[str, object]) -> str:
     lines.extend(
         [
             "",
-            "## Pipeline Benchmark",
+            "## Локальный путь обработки",
             "",
-            f"- Dataset: {pipeline['dataset_path']}",
-            f"- Total records: {pipeline['total_records']}",
-            f"- Matched records: {pipeline['matched_records']}",
-            f"- Match rate: {pipeline['match_rate']:.3f}",
-            f"- Total mentions: {pipeline['total_mentions']}",
-            f"- Extract avg (ms): {pipeline['extract_avg_ms']:.4f}",
-            f"- Extract p95 (ms): {pipeline['extract_p95_ms']:.4f}",
-            f"- Build mentions avg (ms): {pipeline['build_mentions_avg_ms']:.4f}",
-            f"- Build mentions p95 (ms): {pipeline['build_mentions_p95_ms']:.4f}",
-            f"- Labeling avg (ms): {pipeline['labeling_avg_ms']:.4f}",
-            f"- Labeling p95 (ms): {pipeline['labeling_p95_ms']:.4f}",
-            f"- Full pipeline avg (ms): {pipeline['full_pipeline_avg_ms']:.4f}",
-            f"- Full pipeline p95 (ms): {pipeline['full_pipeline_p95_ms']:.4f}",
+            f"- Набор данных: {pipeline['dataset_path']}",
+            f"- Записей: {pipeline['total_records']}",
+            f"- Совпадений с ожидаемой меткой: {pipeline['matched_records']}",
+            f"- Доля совпадений: {pipeline['match_rate']:.3f}",
+            f"- Найденных упоминаний: {pipeline['total_mentions']}",
+            f"- Среднее время извлечения адресов, мс: {pipeline['extract_avg_ms']:.4f}",
+            f"- 95-й процентиль извлечения адресов, мс: {pipeline['extract_p95_ms']:.4f}",
+            f"- Среднее время построения контекста, мс: {pipeline['build_mentions_avg_ms']:.4f}",
+            f"- 95-й процентиль построения контекста, мс: {pipeline['build_mentions_p95_ms']:.4f}",
+            f"- Среднее время разметки, мс: {pipeline['labeling_avg_ms']:.4f}",
+            f"- 95-й процентиль разметки, мс: {pipeline['labeling_p95_ms']:.4f}",
+            f"- Среднее время полного пути, мс: {pipeline['full_pipeline_avg_ms']:.4f}",
+            f"- 95-й процентиль полного пути, мс: {pipeline['full_pipeline_p95_ms']:.4f}",
             "",
-            "### Predicted Distribution",
+            "### Распределение полученных меток",
             "",
-            "| Label | Count |",
+            "| Метка | Количество |",
             "| --- | ---: |",
         ]
     )
@@ -527,54 +539,58 @@ def build_benchmark_markdown(payload: dict[str, object]) -> str:
     lines.extend(
         [
             "",
-            "## API Benchmark",
+            "## API",
             "",
-            f"- Storage mode: {api['storage_mode']}",
-            f"- POST /score avg (ms): {api['score_avg_ms']:.4f}",
-            f"- POST /score p95 (ms): {api['score_p95_ms']:.4f}",
-            f"- GET /metrics/summary avg (ms): {api['metrics_summary_avg_ms']:.4f}",
-            f"- GET /metrics/summary p95 (ms): {api['metrics_summary_p95_ms']:.4f}",
-            f"- GET /metrics/storage-breakdown avg (ms): {api['storage_breakdown_avg_ms']:.4f}",
-            f"- GET /metrics/storage-breakdown p95 (ms): {api['storage_breakdown_p95_ms']:.4f}",
-            "",
-            "## Crawl Benchmark",
-            "",
-            f"- Fixture URL count: {crawl['fixture_url_count']}",
-            f"- URL filtering avg (ms): {crawl['filtering_avg_ms']:.4f}",
-            f"- URL filtering p95 (ms): {crawl['filtering_p95_ms']:.4f}",
-            f"- Crawl processing avg (ms): {crawl['processing_avg_ms']:.4f}",
-            f"- Crawl processing p95 (ms): {crawl['processing_p95_ms']:.4f}",
-            f"- Requested URLs: {crawl['requested_urls']}",
-            f"- Accepted URLs: {crawl['accepted_urls']}",
-            f"- Rejected URLs: {crawl['rejected_urls']}",
-            f"- Fetched pages: {crawl['fetched_pages']}",
-            f"- Failed URLs: {crawl['failed_urls']}",
-            f"- Pages with mentions: {crawl['pages_with_mentions']}",
-            f"- Pages without mentions: {crawl['pages_without_mentions']}",
-            f"- Total mentions: {crawl['total_mentions']}",
-            "",
-            "## Storage Benchmark",
-            "",
-            f"- Backend: {storage['storage_backend']}",
-            f"- Records persisted: {storage['records_persisted']}",
-            f"- Persist score avg (ms): {storage['persist_score_avg_ms']:.4f}",
-            f"- Persist score p95 (ms): {storage['persist_score_p95_ms']:.4f}",
-            f"- Summary read avg (ms): {storage['summary_read_avg_ms']:.4f}",
-            f"- Summary read p95 (ms): {storage['summary_read_p95_ms']:.4f}",
-            f"- Total pages after benchmark: {storage['total_pages']}",
-            f"- Total contexts after benchmark: {storage['total_contexts']}",
-            f"- Unique addresses after benchmark: {storage['unique_addresses']}",
-            "",
-            "## Limitations",
-            "",
-            "- Benchmarks run on small deterministic fixtures and an in-process API client.",
+            f"- Режим хранилища: {_format_api_storage_mode(str(api['storage_mode']))}",
+            f"- Среднее время POST /score, мс: {api['score_avg_ms']:.4f}",
+            f"- 95-й процентиль POST /score, мс: {api['score_p95_ms']:.4f}",
+            f"- Среднее время GET /metrics/summary, мс: {api['metrics_summary_avg_ms']:.4f}",
+            f"- 95-й процентиль GET /metrics/summary, мс: {api['metrics_summary_p95_ms']:.4f}",
             (
-                "- Results describe the current prototype implementation "
-                "rather than real internet latency."
+                "- Среднее время GET /metrics/storage-breakdown, мс: "
+                f"{api['storage_breakdown_avg_ms']:.4f}"
             ),
             (
-                "- Storage-backed write-path latency is intentionally "
-                "excluded from the default benchmark suite."
+                "- 95-й процентиль GET /metrics/storage-breakdown, мс: "
+                f"{api['storage_breakdown_p95_ms']:.4f}"
+            ),
+            "",
+            "## Обход",
+            "",
+            f"- Ссылок в контролируемом сценарии: {crawl['fixture_url_count']}",
+            f"- Среднее время фильтрации ссылок, мс: {crawl['filtering_avg_ms']:.4f}",
+            f"- 95-й процентиль фильтрации ссылок, мс: {crawl['filtering_p95_ms']:.4f}",
+            f"- Среднее время обработки результата обхода, мс: {crawl['processing_avg_ms']:.4f}",
+            f"- 95-й процентиль обработки результата обхода, мс: {crawl['processing_p95_ms']:.4f}",
+            f"- Запрошенных ссылок: {crawl['requested_urls']}",
+            f"- Принятых ссылок: {crawl['accepted_urls']}",
+            f"- Отклоненных ссылок: {crawl['rejected_urls']}",
+            f"- Загруженных страниц: {crawl['fetched_pages']}",
+            f"- Ошибок загрузки: {crawl['failed_urls']}",
+            f"- Страниц с упоминаниями: {crawl['pages_with_mentions']}",
+            f"- Страниц без упоминаний: {crawl['pages_without_mentions']}",
+            f"- Найденных упоминаний: {crawl['total_mentions']}",
+            "",
+            "## Хранилище",
+            "",
+            f"- Тип базы: {_format_storage_backend(str(storage['storage_backend']))}",
+            f"- Сохраненных записей: {storage['records_persisted']}",
+            f"- Среднее время сохранения результата, мс: {storage['persist_score_avg_ms']:.4f}",
+            f"- 95-й процентиль сохранения результата, мс: {storage['persist_score_p95_ms']:.4f}",
+            f"- Среднее время чтения сводки, мс: {storage['summary_read_avg_ms']:.4f}",
+            f"- 95-й процентиль чтения сводки, мс: {storage['summary_read_p95_ms']:.4f}",
+            f"- Страниц после замера: {storage['total_pages']}",
+            f"- Контекстов после замера: {storage['total_contexts']}",
+            f"- Уникальных адресов после замера: {storage['unique_addresses']}",
+            "",
+            "## Ограничения",
+            "",
+            "- Замеры выполнены на небольших детерминированных наборах и API внутри процесса.",
+            (
+                "- Результаты описывают текущую реализацию, а не задержки реального интернета."
+            ),
+            (
+                "- Замер хранилища использует изолированную временную базу."
             ),
             "",
         ]
@@ -594,69 +610,72 @@ def build_thesis_metrics_markdown(payload: dict[str, object]) -> str:
 
     return "\n".join(
         [
-            "# Thesis Metrics Summary",
+            "# Метрики для ВКР",
             "",
-            f"Generated at: {payload['generated_at']}",
+            f"Сформировано: {payload['generated_at']}",
             "",
-            "## Purpose",
+            "## Назначение",
             "",
             (
                 "Этот файл предназначен для прямого использования в разделе "
                 "ВКР, посвящённом тестированию и оценке производительности системы."
             ),
             "",
-            "## Key Results",
+            "## Ключевые результаты",
             "",
-            f"- Baseline accuracy: {model['accuracy']:.3f}",
-            f"- Baseline macro F1: {model['macro_f1']:.3f}",
-            f"- Baseline coverage: {model['coverage']:.3f}",
+            f"- Точность базовой модели: {model['accuracy']:.3f}",
+            f"- Средний F1 базовой модели: {model['macro_f1']:.3f}",
+            f"- Покрытие базовой модели: {model['coverage']:.3f}",
             (
-                "- End-to-end scoring pipeline avg latency (ms): "
+                "- Среднее время полного локального пути обработки, мс: "
                 f"{pipeline['full_pipeline_avg_ms']:.4f}"
             ),
-            f"- API `POST /score` avg latency (ms): {api['score_avg_ms']:.4f}",
-            f"- Controlled crawl processing avg latency (ms): {crawl['processing_avg_ms']:.4f}",
-            f"- Storage `persist_score` avg latency (ms): {storage['persist_score_avg_ms']:.4f}",
-            "",
-            "## Quantitative Summary Table",
-            "",
-            "| Contour | Metric | Value |",
-            "| --- | --- | ---: |",
-            f"| Baseline model | Accuracy | {model['accuracy']:.3f} |",
-            f"| Baseline model | Macro F1 | {model['macro_f1']:.3f} |",
-            f"| Baseline model | Coverage | {model['coverage']:.3f} |",
-            f"| Baseline model | Train time (s) | {model['train_time_sec']:.4f} |",
+            f"- Среднее время API `POST /score`, мс: {api['score_avg_ms']:.4f}",
             (
-                f"| Local scoring pipeline | Avg latency (ms) | "
+                "- Среднее время обработки контролируемого обхода, мс: "
+                f"{crawl['processing_avg_ms']:.4f}"
+            ),
+            f"- Среднее время сохранения результата, мс: {storage['persist_score_avg_ms']:.4f}",
+            "",
+            "## Сводная таблица",
+            "",
+            "| Контур | Метрика | Значение |",
+            "| --- | --- | ---: |",
+            f"| Базовая модель | Точность | {model['accuracy']:.3f} |",
+            f"| Базовая модель | Средний F1 | {model['macro_f1']:.3f} |",
+            f"| Базовая модель | Покрытие | {model['coverage']:.3f} |",
+            f"| Базовая модель | Время обучения, с | {model['train_time_sec']:.4f} |",
+            (
+                f"| Локальная обработка | Среднее время, мс | "
                 f"{pipeline['full_pipeline_avg_ms']:.4f} |"
             ),
             (
-                f"| Local scoring pipeline | p95 latency (ms) | "
+                f"| Локальная обработка | 95-й процентиль времени, мс | "
                 f"{pipeline['full_pipeline_p95_ms']:.4f} |"
             ),
-            f"| API `/score` | Avg latency (ms) | {api['score_avg_ms']:.4f} |",
+            f"| API `/score` | Среднее время, мс | {api['score_avg_ms']:.4f} |",
             (
-                f"| API `/metrics/summary` | Avg latency (ms) | "
+                f"| API `/metrics/summary` | Среднее время, мс | "
                 f"{api['metrics_summary_avg_ms']:.4f} |"
             ),
             (
-                f"| Controlled crawl | Processing avg latency (ms) | "
+                f"| Контролируемый обход | Среднее время обработки, мс | "
                 f"{crawl['processing_avg_ms']:.4f} |"
             ),
             (
-                f"| Controlled crawl | URL filtering avg latency (ms) | "
+                f"| Контролируемый обход | Среднее время фильтрации ссылок, мс | "
                 f"{crawl['filtering_avg_ms']:.4f} |"
             ),
             (
-                f"| Storage | `persist_score` avg latency (ms) | "
+                f"| Хранилище | Среднее время сохранения результата, мс | "
                 f"{storage['persist_score_avg_ms']:.4f} |"
             ),
             (
-                f"| Storage | `get_summary` avg latency (ms) | "
+                f"| Хранилище | Среднее время чтения сводки, мс | "
                 f"{storage['summary_read_avg_ms']:.4f} |"
             ),
             "",
-            "## Suggested Thesis Interpretation",
+            "## Интерпретация",
             "",
             (
                 "Полученные результаты показывают, что реализованный прототип "
@@ -665,21 +684,21 @@ def build_thesis_metrics_markdown(payload: dict[str, object]) -> str:
             ),
             (
                 "Базовая модель `TF-IDF + Logistic Regression` демонстрирует "
-                "приемлемые метрики для целей валидации pipeline, однако эти "
+                "приемлемые метрики для проверки контура классификации, однако эти "
                 "результаты не должны интерпретироваться как доказательство "
-                "production-grade качества на реальном интернете."
+                "промышленного качества на реальном интернете."
             ),
             (
-                "Замеры API, crawl-контура и persistence-слоя подтверждают, что "
+                "Замеры API, контура обхода и слоя сохранения подтверждают, что "
                 "система функционирует как целостный программный продукт, а не "
                 "как набор разрозненных экспериментальных скриптов."
             ),
             "",
-            "## Limitations",
+            "## Ограничения",
             "",
             "- Замеры выполнены на детерминированных синтетических фикстурах.",
-            "- Live internet latency и JavaScript-rendered pages в benchmark suite не учитываются.",
-            "- Storage benchmark использует временную SQLite БД, а не PostgreSQL deployment.",
+            "- Задержки реального интернета и JavaScript-страницы не учитываются.",
+            "- Замер хранилища использует временную SQLite-базу, а не PostgreSQL.",
             "",
         ]
     )
@@ -696,33 +715,35 @@ def build_defense_metrics_markdown(payload: dict[str, object]) -> str:
 
     return "\n".join(
         [
-            "# Defense Metrics",
+            "# Метрики для защиты",
             "",
-            f"Generated at: {payload['generated_at']}",
+            f"Сформировано: {payload['generated_at']}",
             "",
-            "## Key Numbers",
+            "## Основные числа",
             "",
-            f"- Accuracy: {model['accuracy']:.3f}",
-            f"- Macro F1: {model['macro_f1']:.3f}",
-            f"- Coverage: {model['coverage']:.3f}",
-            f"- Scoring pipeline avg latency: {pipeline['full_pipeline_avg_ms']:.4f} ms",
-            f"- API `/score` avg latency: {api['score_avg_ms']:.4f} ms",
-            f"- Crawl processing avg latency: {crawl['processing_avg_ms']:.4f} ms",
-            f"- Storage `persist_score` avg latency: {storage['persist_score_avg_ms']:.4f} ms",
+            f"- Точность: {model['accuracy']:.3f}",
+            f"- Средний F1: {model['macro_f1']:.3f}",
+            f"- Покрытие: {model['coverage']:.3f}",
+            (
+                "- Среднее время полного локального пути обработки: "
+                f"{pipeline['full_pipeline_avg_ms']:.4f} мс"
+            ),
+            f"- Среднее время API `/score`: {api['score_avg_ms']:.4f} мс",
+            f"- Среднее время обработки обхода: {crawl['processing_avg_ms']:.4f} мс",
+            f"- Среднее время сохранения результата: {storage['persist_score_avg_ms']:.4f} мс",
             "",
-            "## Defense Framing",
+            "## Формулировка для защиты",
             "",
             (
-                "- Prototype demonstrates a complete vertical slice: "
-                "crawl/extract/context/label/store/report."
+                "- Система демонстрирует полный путь: обход, извлечение, контекст, "
+                "разметка, сохранение и отчет."
             ),
             (
-                "- Metrics are measured on controlled deterministic fixtures, "
-                "so they validate system reproducibility and runtime behavior."
+                "- Метрики получены на контролируемых данных и подтверждают "
+                "воспроизводимость сценариев."
             ),
             (
-                "- Results should be treated as prototype-level evidence, "
-                "not as production internet-scale guarantees."
+                "- Результаты не являются гарантией качества на масштабе всего интернета."
             ),
             "",
         ]

@@ -1,20 +1,20 @@
 # datasets/generated
 
-Каталог содержит автоматически созданные воспроизводимые наборы данных.
+Каталог для крупных локальных наборов, которые создаются командами проекта.
 
-## Состав
+## Файлы
 
-- `validation_contexts_large.jsonl` — расширенный набор для проверки.
-- `edge_cases_large.jsonl` — расширенный набор пограничных сценариев.
-- `classifier_contexts_large.jsonl` — набор для базовой модели.
-- `generation_manifest.json` — параметры генерации.
-- `crawl_fixture_large/` — локальный мини-сайт для проверки обхода.
+- `validation_contexts_large.jsonl` — расширенный набор для контролируемой проверки;
+- `edge_cases_large.jsonl` — большой набор пограничных случаев;
+- `classifier_contexts_large.jsonl` — большой набор размеченных контекстов;
+- `generation_manifest.json` — сводка по созданным файлам;
+- `crawl_fixture_large/` — большой локальный сайт для проверки обхода.
 
-## Повторная генерация
+## Как получить заново
 
 ```bash
 python -m cli.main generate-large-datasets --output-dir datasets/generated
 python -m cli.main generate-large-crawl-fixture --output-dir datasets/generated/crawl_fixture_large
 ```
 
-Данные генерируются детерминированно и предназначены для локальной проверки.
+Файлы в этом каталоге воспроизводимы. При необходимости их можно пересобрать из кода.

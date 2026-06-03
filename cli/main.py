@@ -1916,39 +1916,39 @@ def _build_crawl_run_markdown(
     examples: list[object] | None = None,
 ) -> str:
     lines = [
-        f"# Site Crawl Run {run.id}",
+        f"# Запуск обхода сайта {run.id}",
         "",
-        f"Generated from persisted run at: {run.created_at.isoformat()}",
+        f"Сформировано по сохраненному запуску: {run.created_at.isoformat()}",
         "",
-        "## Scope",
+        "## Область обхода",
         "",
-        f"- Seed URLs: {', '.join(run.seed_urls)}",
-        f"- Allow domains: {', '.join(run.allow_domains)}",
-        f"- Max depth: {run.max_depth}",
-        f"- Max pages: {run.max_pages}",
+        f"- Стартовые ссылки: {', '.join(run.seed_urls)}",
+        f"- Разрешенные домены: {', '.join(run.allow_domains)}",
+        f"- Максимальная глубина: {run.max_depth}",
+        f"- Максимум страниц: {run.max_pages}",
         "",
-        "## Summary",
+        "## Сводка",
         "",
-        f"- Discovered URLs: {run.discovered_urls}",
-        f"- Duplicate URLs skipped: {run.duplicate_urls_skipped}",
-        f"- Storage-skipped existing URLs: {run.skipped_existing_urls}",
-        f"- Requested URLs: {run.requested_urls}",
-        f"- Accepted URLs: {run.accepted_urls}",
-        f"- Rejected URLs: {run.rejected_urls}",
-        f"- Fetched pages: {run.fetched_pages}",
-        f"- Failed URLs: {run.failed_urls}",
-        f"- Pages with mentions: {run.pages_with_mentions}",
-        f"- Total mentions: {run.total_mentions}",
-        f"- Labels distribution: {json.dumps(run.labels_distribution, ensure_ascii=False)}",
-        f"- Networks distribution: {json.dumps(run.networks_distribution, ensure_ascii=False)}",
+        f"- Обнаруженных ссылок: {run.discovered_urls}",
+        f"- Пропущенных дублей: {run.duplicate_urls_skipped}",
+        f"- Пропущенных уже сохраненных ссылок: {run.skipped_existing_urls}",
+        f"- Запрошенных ссылок: {run.requested_urls}",
+        f"- Принятых ссылок: {run.accepted_urls}",
+        f"- Отклоненных ссылок: {run.rejected_urls}",
+        f"- Загруженных страниц: {run.fetched_pages}",
+        f"- Ошибок загрузки: {run.failed_urls}",
+        f"- Страниц с упоминаниями: {run.pages_with_mentions}",
+        f"- Найденных упоминаний: {run.total_mentions}",
+        f"- Распределение меток: {json.dumps(run.labels_distribution, ensure_ascii=False)}",
+        f"- Распределение сетей: {json.dumps(run.networks_distribution, ensure_ascii=False)}",
         "",
-        "## Page Trace",
+        "## Страницы",
         "",
     ]
     if pages:
         lines.extend(
             [
-                "| URL | Mentions | Labels | Networks |",
+                "| URL | Упоминания | Метки | Сети |",
                 "| --- | ---: | --- | --- |",
             ]
         )
@@ -1961,14 +1961,14 @@ def _build_crawl_run_markdown(
                 f"{json.dumps(page.networks_distribution, ensure_ascii=False)} |"
             )
     else:
-        lines.append("- No persisted page-level trace is available for this run.")
+        lines.append("- Постраничная трасса для этого запуска отсутствует.")
 
     failures = [issue for issue in issues or [] if issue.issue_type == "failure"]
-    lines.extend(["", "## Failure Trace", ""])
+    lines.extend(["", "## Ошибки загрузки", ""])
     if failures:
         lines.extend(
             [
-                "| URL | Status | Reason |",
+                "| URL | Статус | Причина |",
                 "| --- | ---: | --- |",
             ]
         )
@@ -1977,14 +1977,14 @@ def _build_crawl_run_markdown(
                 f"| {issue.url} | {issue.status_code or ''} | {issue.reason or ''} |"
             )
     else:
-        lines.append("- No persisted failed URLs are available for this run.")
+        lines.append("- Сохраненные ошибки загрузки для этого запуска отсутствуют.")
 
     rejections = [issue for issue in issues or [] if issue.issue_type == "rejection"]
-    lines.extend(["", "## Rejection Trace", ""])
+    lines.extend(["", "## Отклоненные ссылки", ""])
     if rejections:
         lines.extend(
             [
-                "| URL | Reason | Depth | Discovered From |",
+                "| URL | Причина | Глубина | Обнаружено со страницы |",
                 "| --- | --- | ---: | --- |",
             ]
         )
@@ -1997,26 +1997,29 @@ def _build_crawl_run_markdown(
                 f"{issue.discovered_from or ''} |"
             )
     else:
-        lines.append("- No persisted rejected URLs are available for this run.")
+        lines.append("- Сохраненные отклоненные ссылки для этого запуска отсутствуют.")
 
-    lines.extend(["", "## Evidence Examples", ""])
+    lines.extend(["", "## Примеры подтверждающих фрагментов", ""])
     if examples:
         for example in examples:
             lines.append(
                 "- "
-                f"`{example.label}` ({example.confidence:.3f}) from `{example.source_url}` "
-                f"for `{example.address}`. Evidence: {example.evidence_text}"
+                f"`{example.label}` ({example.confidence:.3f}) из `{example.source_url}` "
+                f"для `{example.address}`. Фрагмент: {example.evidence_text}"
             )
     else:
-        lines.append("- No persisted evidence examples are available for this run.")
+        lines.append("- Сохраненные подтверждающие фрагменты для этого запуска отсутствуют.")
 
     lines.extend(
         [
             "",
-            "## Notes",
+            "## Примечания",
             "",
-            "- This artifact summarizes one persisted recursive same-domain crawl run.",
-            "- Labels remain probabilistic OSINT evidence, not legal proof.",
+            "- Файл содержит сводку одного сохраненного рекурсивного обхода в пределах домена.",
+        (
+            "- Метки остаются вероятностным OSINT-свидетельством, "
+            "а не юридическим доказательством."
+        ),
             "",
         ]
     )

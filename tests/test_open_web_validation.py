@@ -143,7 +143,7 @@ def test_generate_open_web_validation_report_writes_files(monkeypatch, tmp_path:
     assert summary["total_targets"] == 1
     assert summary["matched_targets"] == 1
     assert payload["results"][0]["matched"] is True
-    assert "# Open Web Validation" in markdown
+    assert "# Живая проверка на открытых страницах" in markdown
     assert "## Результаты по страницам" in markdown
 
 

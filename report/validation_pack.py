@@ -95,26 +95,25 @@ def build_validation_pack_markdown(payload: dict[str, object]) -> str:
     benchmark_crawl = benchmark["crawl"]
 
     lines = [
-        "# Validation Pack",
+        "# Сводка проверочных наборов",
         "",
-        "## Scope",
+        "## Состав проверки",
         "",
         (
-            "- This artifact consolidates controlled validation datasets, "
-            "processed classifier datasets, crawl fixtures, and benchmark outputs."
+            "- Файл объединяет локальные проверочные наборы, "
+            "данные для классификатора, сценарий обхода и результаты замеров."
         ),
         (
-            "- It is intended to serve as one reproducible source of truth "
-            "for practical validation coverage."
+            "- Он нужен как единая воспроизводимая сводка по практической проверке."
         ),
         "",
-        "## Demo Validation Datasets",
+        "## Локальные проверочные наборы",
         "",
-        f"- Total datasets: {demo['total_datasets']}",
-        f"- Total records: {demo['total_records']}",
-        f"- Zero-mention cases: {demo['zero_mention_cases']}",
+        f"- Наборов: {demo['total_datasets']}",
+        f"- Записей: {demo['total_records']}",
+        f"- Сценариев без найденных упоминаний: {demo['zero_mention_cases']}",
         "",
-        "| Label | Count |",
+        "| Метка | Количество |",
         "| --- | ---: |",
     ]
     for label, count in demo["labels_distribution"].items():
@@ -123,12 +122,12 @@ def build_validation_pack_markdown(payload: dict[str, object]) -> str:
     lines.extend(
         [
             "",
-            "## Processed Classifier Datasets",
+            "## Данные для классификатора",
             "",
-            f"- Total datasets: {processed['total_datasets']}",
-            f"- Total records: {processed['total_records']}",
+            f"- Наборов: {processed['total_datasets']}",
+            f"- Записей: {processed['total_records']}",
             "",
-            "| Label | Count |",
+            "| Метка | Количество |",
             "| --- | ---: |",
         ]
     )
@@ -138,31 +137,43 @@ def build_validation_pack_markdown(payload: dict[str, object]) -> str:
     lines.extend(
         [
             "",
-            "## Crawl Fixture",
+            "## Сценарий обхода",
             "",
-            f"- Seed URL: {crawl_fixture['seed_url']}",
-            f"- Allow domains: {', '.join(crawl_fixture['allow_domains'])}",
-            f"- Max depth: {crawl_fixture['max_depth']}",
-            f"- Expected fetched pages: {crawl_fixture['expected']['fetched_pages']}",
-            f"- Expected pages with mentions: {crawl_fixture['expected']['pages_with_mentions']}",
-            f"- Expected total mentions: {crawl_fixture['expected']['total_mentions']}",
-            "",
-            "## Benchmark Snapshot",
-            "",
-            f"- Baseline accuracy: {benchmark_model['accuracy']:.3f}",
-            f"- Baseline macro F1: {benchmark_model['macro_f1']:.3f}",
-            f"- Full pipeline avg latency (ms): {benchmark_pipeline['full_pipeline_avg_ms']:.4f}",
-            f"- Crawl processing avg latency (ms): {benchmark_crawl['processing_avg_ms']:.4f}",
-            "",
-            "## Notes",
-            "",
-            "- Demo and edge-case datasets validate controlled scenario coverage.",
-            "- Processed datasets validate classifier training and deterministic evaluation flows.",
+            f"- Стартовая ссылка: {crawl_fixture['seed_url']}",
+            f"- Разрешенные домены: {', '.join(crawl_fixture['allow_domains'])}",
+            f"- Максимальная глубина: {crawl_fixture['max_depth']}",
             (
-                "- Crawl fixture validates recursive traversal and policy "
-                "filtering without live internet dependence."
+                "- Ожидаемое число загруженных страниц: "
+                f"{crawl_fixture['expected']['fetched_pages']}"
             ),
-            "- Benchmark metrics summarize runtime characteristics on reproducible local inputs.",
+            (
+                "- Ожидаемое число страниц с упоминаниями: "
+                f"{crawl_fixture['expected']['pages_with_mentions']}"
+            ),
+            f"- Ожидаемое число упоминаний: {crawl_fixture['expected']['total_mentions']}",
+            "",
+            "## Замеры",
+            "",
+            f"- Точность базовой модели: {benchmark_model['accuracy']:.3f}",
+            f"- Средний F1 базовой модели: {benchmark_model['macro_f1']:.3f}",
+            (
+                "- Среднее время полного локального сценария, мс: "
+                f"{benchmark_pipeline['full_pipeline_avg_ms']:.4f}"
+            ),
+            (
+                "- Среднее время обработки сценария обхода, мс: "
+                f"{benchmark_crawl['processing_avg_ms']:.4f}"
+            ),
+            "",
+            "## Вывод",
+            "",
+            "- Локальные наборы проверяют контролируемые сценарии обработки.",
+            "- Подготовленные наборы проверяют обучение и оценку классификатора.",
+            (
+                "- Сценарий обхода проверяет рекурсивный переход по ссылкам "
+                "и фильтрацию без зависимости от внешнего интернета."
+            ),
+            "- Замеры описывают время работы на воспроизводимых локальных входных данных.",
             "",
         ]
     )

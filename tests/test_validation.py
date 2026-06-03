@@ -92,8 +92,8 @@ def test_generate_validation_summary_writes_markdown_and_json(tmp_path: Path) ->
     assert payload["labels_distribution"]["scam"] == 6
     assert payload["labels_distribution"]["unknown"] == 7
     assert payload["labels_distribution"]["no_label_expected"] == 3
-    assert "# Validation Dataset Summary" in markdown
-    assert "## Dataset Breakdown" in markdown
+    assert "# Сводка проверочных данных" in markdown
+    assert "## Разбивка по наборам" in markdown
 
 
 def test_build_validation_summary_markdown_contains_global_tables() -> None:
@@ -101,8 +101,8 @@ def test_build_validation_summary_markdown_contains_global_tables() -> None:
 
     markdown = build_validation_summary_markdown(payload)
 
-    assert "## Global Label Distribution" in markdown
-    assert "## Global Source Type Distribution" in markdown
+    assert "## Распределение по меткам" in markdown
+    assert "## Распределение по типу источника" in markdown
 
 
 def test_fixture_score_command_supports_extended_edge_case_and_open_web_datasets() -> None:

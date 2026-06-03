@@ -34,8 +34,8 @@ def test_generate_validation_pack_writes_markdown_and_json(tmp_path: Path) -> No
     assert payload["processed_validation"]["total_records"] == 63
     assert payload["crawl_fixture"]["expected"]["fetched_pages"] == 5
     assert "baseline_model" in payload["benchmark_summary"]
-    assert "# Validation Pack" in markdown
-    assert "## Crawl Fixture" in markdown
+    assert "# Сводка проверочных наборов" in markdown
+    assert "## Сценарий обхода" in markdown
 
 
 def test_build_validation_pack_markdown_contains_all_major_sections() -> None:
@@ -43,10 +43,10 @@ def test_build_validation_pack_markdown_contains_all_major_sections() -> None:
 
     markdown = build_validation_pack_markdown(payload)
 
-    assert "## Demo Validation Datasets" in markdown
-    assert "## Processed Classifier Datasets" in markdown
-    assert "## Crawl Fixture" in markdown
-    assert "## Benchmark Snapshot" in markdown
+    assert "## Локальные проверочные наборы" in markdown
+    assert "## Данные для классификатора" in markdown
+    assert "## Сценарий обхода" in markdown
+    assert "## Замеры" in markdown
 
 
 def test_validation_pack_command_writes_artifacts(tmp_path: Path) -> None:

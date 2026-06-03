@@ -99,17 +99,17 @@ def build_validation_summary_markdown(payload: dict[str, object]) -> str:
     """Render a markdown summary over validation datasets."""
 
     lines = [
-        "# Validation Dataset Summary",
+        "# Сводка проверочных данных",
         "",
-        "## Overview",
+        "## Общий объем",
         "",
-        f"- Total datasets: {payload['total_datasets']}",
-        f"- Total records: {payload['total_records']}",
-        f"- Zero-mention edge cases: {payload['zero_mention_cases']}",
+        f"- Наборов данных: {payload['total_datasets']}",
+        f"- Записей: {payload['total_records']}",
+        f"- Пограничных сценариев без упоминаний: {payload['zero_mention_cases']}",
         "",
-        "## Global Label Distribution",
+        "## Распределение по меткам",
         "",
-        "| Label | Count |",
+        "| Метка | Количество |",
         "| --- | ---: |",
     ]
 
@@ -119,9 +119,9 @@ def build_validation_summary_markdown(payload: dict[str, object]) -> str:
     lines.extend(
         [
             "",
-            "## Global Source Type Distribution",
+            "## Распределение по типу источника",
             "",
-            "| Source Type | Count |",
+            "| Тип источника | Количество |",
             "| --- | ---: |",
         ]
     )
@@ -129,34 +129,34 @@ def build_validation_summary_markdown(payload: dict[str, object]) -> str:
     for source_type, count in payload["source_type_distribution"].items():
         lines.append(f"| {source_type} | {count} |")
 
-    lines.extend(["", "## Dataset Breakdown", ""])
+    lines.extend(["", "## Разбивка по наборам", ""])
 
     for dataset in payload["datasets"]:
         lines.extend(
             [
                 f"### {dataset['dataset_path']}",
                 "",
-                f"- Total records: {dataset['total_records']}",
-                f"- Zero-mention cases: {dataset['zero_mention_cases']}",
-                f"- Multi-mention cases: {dataset['multi_mention_cases']}",
+                f"- Записей: {dataset['total_records']}",
+                f"- Сценариев без упоминаний: {dataset['zero_mention_cases']}",
+                f"- Сценариев с несколькими упоминаниями: {dataset['multi_mention_cases']}",
                 "",
-                "| Label | Count |",
+                "| Метка | Количество |",
                 "| --- | ---: |",
             ]
         )
         for label, count in dataset["labels_distribution"].items():
             lines.append(f"| {label} | {count} |")
-        lines.extend(["", "| Source Type | Count |", "| --- | ---: |"])
+        lines.extend(["", "| Тип источника | Количество |", "| --- | ---: |"])
         for source_type, count in dataset["source_type_distribution"].items():
             lines.append(f"| {source_type} | {count} |")
         lines.append("")
 
     lines.extend(
         [
-            "## Notes",
+            "## Примечания",
             "",
-            "- These datasets are controlled fixtures for reproducible validation.",
-            "- They strengthen functional and scenario coverage, not real-world internet claims.",
+            "- Эти наборы используются для воспроизводимой проверки.",
+            "- Они расширяют сценарное покрытие, но не являются большим реальным веб-корпусом.",
             "",
         ]
     )

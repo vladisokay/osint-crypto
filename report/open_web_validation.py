@@ -169,7 +169,7 @@ def build_open_web_validation_markdown(payload: dict[str, object]) -> str:
     """Преобразовать результат живой проверки в Markdown."""
 
     lines = [
-        "# Open Web Validation",
+        "# Живая проверка на открытых страницах",
         "",
         "## Сводка",
         "",
@@ -177,7 +177,7 @@ def build_open_web_validation_markdown(payload: dict[str, object]) -> str:
         f"- Всего URL: {payload['total_targets']}",
         f"- Совпавших URL: {payload['matched_targets']}",
         f"- Ошибок загрузки: {payload['failed_targets']}",
-        f"- Отклонённых URL: {payload['rejected_targets']}",
+        f"- Отклоненных URL: {payload['rejected_targets']}",
         "",
         "## Распределение найденных меток",
         "",
@@ -199,16 +199,21 @@ def build_open_web_validation_markdown(payload: dict[str, object]) -> str:
     )
 
     for item in payload["results"]:
+        matched_text = "да" if item.get("matched") else "нет"
+        status_text = _format_open_web_status(str(item["status"]))
         if item["status"] == "ok":
             lines.append(
                 (
                     "| {id} | {expected_label} | {total_mentions} | "
-                    "{matched} | {status} | {url} |"
-                ).format(**item)
+                    "{matched_text} | {status_text} | {url} |"
+                ).format(matched_text=matched_text, status_text=status_text, **item)
             )
         else:
             lines.append(
-                "| {id} | {expected_label} | 0 | False | {status} | {url} |".format(**item)
+                "| {id} | {expected_label} | 0 | нет | {status_text} | {url} |".format(
+                    status_text=status_text,
+                    **item,
+                )
             )
 
     lines.extend(
@@ -228,6 +233,14 @@ def build_open_web_validation_markdown(payload: dict[str, object]) -> str:
         ]
     )
     return "\n".join(lines)
+
+
+def _format_open_web_status(status: str) -> str:
+    return {
+        "ok": "получено",
+        "failed": "ошибка",
+        "rejected": "отклонено",
+    }.get(status, status)
 
 
 def generate_open_web_validation_report(

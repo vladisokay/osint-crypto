@@ -115,9 +115,9 @@ def test_end_to_end_crawl_persist_api_summary_and_report(
     assert report_summary["has_data"] is True
     assert report_summary["is_empty"] is False
     assert report_output.exists()
-    assert "- Dataset scope: storage" in report_content
-    assert "- Total fetch attempts: 2" in report_content
-    assert "- Failed fetches: 1" in report_content
+    assert "- Режим данных: хранилище" in report_content
+    assert "- Попыток загрузки страниц: 2" in report_content
+    assert "- Ошибок загрузки: 1" in report_content
     assert "https://example.org/post" in report_content
 
     monkeypatch.delenv("DATABASE_URL", raising=False)
@@ -208,9 +208,9 @@ def test_end_to_end_rejections_and_failures_are_visible_in_api_and_report(
     assert report_output.exists()
     assert "| HTTP 404 | 1 |" in report_content
     assert "| Unsupported URL scheme: ftp | 1 |" in report_content
-    assert "- Total fetch attempts: 2" in report_content
-    assert "- Failed fetches: 1" in report_content
-    assert "- Policy rejections: 1" in report_content
+    assert "- Попыток загрузки страниц: 2" in report_content
+    assert "- Ошибок загрузки: 1" in report_content
+    assert "- Отклонений по политике: 1" in report_content
 
     monkeypatch.delenv("DATABASE_URL", raising=False)
 
@@ -277,9 +277,9 @@ def test_end_to_end_score_persist_api_summary_and_report(
     assert report_summary["has_data"] is True
     assert report_summary["is_empty"] is False
     assert report_output.exists()
-    assert "- Dataset scope: storage" in report_content
-    assert "- Total fetch attempts: 0" in report_content
-    assert "- Total pages: 1" in report_content
+    assert "- Режим данных: хранилище" in report_content
+    assert "- Попыток загрузки страниц: 0" in report_content
+    assert "- Страниц: 1" in report_content
     assert "| donation | 1 |" in report_content
     assert "https://stored.example/donate" in report_content
 
@@ -426,7 +426,7 @@ def test_end_to_end_report_smoke_cli_sequence(
     assert report_smoke_payload["report"]["storage_status"] == "ready"
     assert report_smoke_payload["report"]["has_data"] is True
     assert report_output.exists()
-    assert "OSINT Crypto Address Labeling Report" in report_output.read_text(
+    assert "Отчет по разметке криптоадресов" in report_output.read_text(
         encoding="utf-8"
     )
 

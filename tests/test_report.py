@@ -39,32 +39,32 @@ def test_generate_report_writes_markdown_file(tmp_path: Path) -> None:
     assert summary["pages_with_mentions"] == 18
     assert summary["total_contexts"] == 18
     assert summary["unique_addresses"] == 18
-    assert "# OSINT Crypto Address Labeling Report" in content
-    assert "## Dataset Summary" in content
-    assert "- Total fetch attempts: 0" in content
-    assert "- Total pages: 18" in content
-    assert "## Baseline Model Metrics" in content
-    assert "## Ingestion Quality" in content
-    assert "- Success rate: n/a" in content
-    assert "## Discovery Run Analytics" in content
-    assert "- Persisted discovery runs: 0" in content
-    assert "- Latest discovery run: none" in content
-    assert "## Site Crawl Run Analytics" in content
-    assert "- Persisted site crawl runs: 0" in content
-    assert "- Latest site crawl run: none" in content
-    assert "## Source Breakdown" in content
-    assert "### Source Types" in content
-    assert "### Top Failure Reasons" in content
-    assert "| none | 0 |" in content
-    assert "### Top Rejection Reasons" in content
-    assert "## Evidence Examples" in content
-    assert "## Errors And Limitations" in content
+    assert "# Отчет по разметке криптоадресов" in content
+    assert "## Сводка данных" in content
+    assert "- Попыток загрузки страниц: 0" in content
+    assert "- Страниц: 18" in content
+    assert "## Метрики базовой модели" in content
+    assert "## Качество загрузки" in content
+    assert "- Доля успешных загрузок: нет данных" in content
+    assert "## Получение ссылок" in content
+    assert "- Сохраненных запусков получения ссылок: 0" in content
+    assert "- Последний запуск получения ссылок: отсутствует" in content
+    assert "## Обход сайта" in content
+    assert "- Сохраненных запусков обхода сайта: 0" in content
+    assert "- Последний запуск обхода сайта: отсутствует" in content
+    assert "## Разбивка по источникам" in content
+    assert "### Типы источников" in content
+    assert "### Причины ошибок загрузки" in content
+    assert "| нет | 0 |" in content
+    assert "### Причины отклонения ссылок" in content
+    assert "## Примеры подтверждающих фрагментов" in content
+    assert "## Ограничения" in content
 
 
 def test_build_markdown_report_contains_high_risk_metrics_table() -> None:
     content = build_markdown_report()
 
-    assert "### High-Risk Metrics" in content
+    assert "### Метрики рискованных категорий" in content
     assert "| scam |" in content
     assert "| sanctions |" in content
 
@@ -150,51 +150,51 @@ def test_build_markdown_report_uses_live_storage_when_available(
     content = build_markdown_report()
     monkeypatch.delenv("DATABASE_URL", raising=False)
 
-    assert "- Dataset scope: storage" in content
-    assert "- Total fetch attempts: 3" in content
-    assert "- Failed fetches: 1" in content
-    assert "- Policy rejections: 1" in content
-    assert "- Success rate: 0.333" in content
-    assert "- Failure rate: 0.333" in content
-    assert "- Rejection rate: 0.333" in content
-    assert "- Mention yield: 1.000" in content
-    assert "## Discovery Run Analytics" in content
-    assert "- Persisted discovery runs: 1" in content
-    assert "- Latest registry file: crawler/source_registry.example.json" in content
-    assert "- Candidate URLs: 2" in content
-    assert "- New seed URLs: 1" in content
-    assert "- Dedup-skipped URLs: 1" in content
-    assert "- Requested fetch URLs: 1" in content
-    assert "- Fetched pages: 1" in content
-    assert "- Total mentions from latest discovery run: 1" in content
-    assert "- Latest run refetch-existing: no" in content
-    assert "## Site Crawl Run Analytics" in content
-    assert "- Persisted site crawl runs: 1" in content
-    assert "- Latest site crawl run id:" in content
-    assert "- Seed URLs: https://stored.example/start" in content
-    assert "- Allow domains: stored.example" in content
-    assert "- Max depth: 1" in content
-    assert "- Max pages: 10" in content
-    assert "- Discovered URLs: 2" in content
-    assert "- Duplicate URLs skipped: 1" in content
-    assert "- Storage-skipped existing URLs: 1" in content
-    assert "- Requested URLs: 3" in content
-    assert "- Accepted URLs: 2" in content
-    assert "- Rejected URLs: 1" in content
-    assert "- Fetched pages: 1" in content
-    assert "- Failed URLs: 1" in content
-    assert "- Pages with mentions: 1" in content
-    assert "- Total mentions from latest site crawl run: 1" in content
-    assert '- Label distribution: {"donation": 1}' in content
-    assert '- Network distribution: {"ETH": 1}' in content
-    assert "- Total pages: 1" in content
-    assert "- Pages with mentions: 1" in content
-    assert "- Total contexts: 1" in content
+    assert "- Режим данных: хранилище" in content
+    assert "- Попыток загрузки страниц: 3" in content
+    assert "- Ошибок загрузки: 1" in content
+    assert "- Отклонений по политике: 1" in content
+    assert "- Доля успешных загрузок: 0.333" in content
+    assert "- Доля ошибок загрузки: 0.333" in content
+    assert "- Доля отклонений политикой: 0.333" in content
+    assert "- Выход упоминаний на страницу: 1.000" in content
+    assert "## Получение ссылок" in content
+    assert "- Сохраненных запусков получения ссылок: 1" in content
+    assert "- Файл реестра: crawler/source_registry.example.json" in content
+    assert "- Найденных ссылок-кандидатов: 2" in content
+    assert "- Новых стартовых ссылок: 1" in content
+    assert "- Пропущенных уже известных ссылок: 1" in content
+    assert "- Запрошенных ссылок: 1" in content
+    assert "- Загруженных страниц: 1" in content
+    assert "- Найденных упоминаний в последнем запуске: 1" in content
+    assert "- Повторная загрузка уже известных ссылок: нет" in content
+    assert "## Обход сайта" in content
+    assert "- Сохраненных запусков обхода сайта: 1" in content
+    assert "- Идентификатор последнего запуска:" in content
+    assert "- Стартовые ссылки: https://stored.example/start" in content
+    assert "- Разрешенные домены: stored.example" in content
+    assert "- Максимальная глубина: 1" in content
+    assert "- Максимум страниц: 10" in content
+    assert "- Обнаруженных ссылок: 2" in content
+    assert "- Пропущенных дублей: 1" in content
+    assert "- Пропущенных уже сохраненных ссылок: 1" in content
+    assert "- Запрошенных ссылок: 3" in content
+    assert "- Принятых ссылок: 2" in content
+    assert "- Отклоненных ссылок: 1" in content
+    assert "- Загруженных страниц: 1" in content
+    assert "- Ошибок загрузки: 1" in content
+    assert "- Страниц с упоминаниями: 1" in content
+    assert "- Упоминаний в последнем обходе: 1" in content
+    assert '- Распределение меток: {"donation": 1}' in content
+    assert '- Распределение сетей: {"ETH": 1}' in content
+    assert "- Страниц: 1" in content
+    assert "- Страниц с упоминаниями: 1" in content
+    assert "- Контекстов: 1" in content
     assert "| text | 1 |" in content
     assert "| stored.example | 1 |" in content
     assert "| HTTP 404 | 1 |" in content
     assert "| Domain `blocked.example` is not in the crawl allowlist | 1 |" in content
-    assert "Live storage summary does not use fixture matching." in content
+    assert "Сводка по хранилищу не использует сравнение с ожидаемыми метками." in content
     assert "https://stored.example/donate" in content
 
 

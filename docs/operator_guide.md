@@ -1,92 +1,30 @@
 # Руководство оператора
 
-Документ описывает локальный запуск основных сценариев системы.
+Документ описывает локальный запуск основных сценариев.
 
-Система обрабатывает только явно заданные источники: текст, HTML, список URL,
-начальный URL для обхода или RSS/Atom-реестр. Она не является автономным
-поисковым роботом и не выполняет неограниченный обход интернета.
-
-Результаты разметки следует трактовать как вероятностное OSINT-свидетельство,
-а не как юридическое заключение.
-
-## Подготовка окружения
-
-```bash
-python -m venv .venv
-.venv\Scripts\activate
-python -m pip install --upgrade pip
-python -m pip install -e .[dev]
-```
-
-Проверка:
+## Проверка окружения
 
 ```bash
 python -m pytest
 python -m ruff check .
+python -m cli.main storage-check
 ```
 
-## Работа без базы данных
-
-Для разовой обработки текста база данных не требуется:
+## Обработка текста
 
 ```bash
 python -m cli.main score --text "Donation address: 0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
 ```
 
-Проверка локального набора:
-
-```bash
-python -m cli.main fixture-score --dataset datasets/demo/sample_contexts.jsonl
-```
-
-## Работа с базой данных
-
-Если нужно сохранять результаты, задайте `DATABASE_URL` и примените миграции:
-
-```bash
-make db-up
-set DATABASE_URL=postgresql+psycopg://osint:osint@localhost:5432/osint
-make db-migrate
-```
-
-Проверка состояния:
-
-```bash
-python -m cli.main storage-check
-python -m cli.main storage-summary
-python -m cli.main storage-breakdown
-```
-
-Команда `storage-summary` показывает краткую сводку, а `storage-breakdown`
-возвращает более подробное распределение по источникам, доменам, ошибкам и
-меткам.
+Команда возвращает найденные адреса, контекст, метку, уровень уверенности и объяснение.
 
 ## Обработка списка URL
 
-Создайте UTF-8 файл с одним URL на строку:
-
-```text
-https://example.org/open-report
-https://example.org/public-warning
-```
-
-Запуск:
-
 ```bash
-python -m cli.main ingest --urls-file path/to/open_urls.txt
+python -m cli.main ingest --urls-file datasets/demo/crawl_urls.txt
 ```
 
-Через `Makefile`:
-
-```bash
-make ingest URLS=path/to/open_urls.txt
-```
-
-При необходимости можно ограничить домены:
-
-```bash
-python -m cli.main ingest --urls-file path/to/open_urls.txt --allow-domain example.org
-```
+Команда загружает страницы из файла и применяет к ним общий путь обработки.
 
 ## Рекурсивный обход сайта
 
@@ -94,44 +32,39 @@ python -m cli.main ingest --urls-file path/to/open_urls.txt --allow-domain examp
 python -m cli.main crawl-site --seed-url https://example.org --max-pages 20 --max-depth 1
 ```
 
-Обход ограничивается доменом начальной страницы или явно заданными доменами. URL
-вне разрешённой области отклоняются до загрузки.
+Обход выполняется в пределах разрешенного домена. Количество страниц и глубина задаются явно.
 
-## Отчёты
-
-Проверка генерации отчёта:
+## Сводка по базе данных
 
 ```bash
-python -m cli.main report-smoke --output report/generated_report_postgres_smoke.md
+python -m cli.main storage-summary
+python -m cli.main storage-breakdown
+python -m cli.main report-smoke
 ```
 
-Генерация отчёта через модуль:
+Эти команды требуют настроенной базы данных, если нужно читать сохраненные результаты.
+
+## Источники через RSS/Atom
 
 ```bash
-python -m report.generate
+python -m cli.main registry-validate --registry-file crawler/source_registry.example.json
+python -m cli.main discover-seeds --registry-file crawler/source_registry.example.json
+python -m cli.main discover-ingest --registry-file crawler/source_registry.example.json
 ```
 
-## API
+Реестр источников используется только для получения стартовых URL из открытых лент.
 
-Запуск сервиса:
+## Проверка данных и отчетов
 
 ```bash
-python -m uvicorn api.main:app --reload
+python -m cli.main validation-workflow --output-dir report/validation_workflow
+python -m cli.main benchmark
+python -m cli.main open-web-validate
+python -m cli.main open-web-validate-large
 ```
 
-Основные маршруты:
+Живые проверки зависят от текущей доступности внешних страниц.
 
-- `GET /health`
-- `GET /health/storage`
-- `POST /score`
-- `POST /crawl-site`
-- `GET /metrics/summary`
-- `GET /metrics/storage-breakdown`
+## Предупреждение
 
-## Ограничения
-
-- Используются только открытые источники.
-- Авторизация и приватные страницы не поддерживаются.
-- JavaScript не выполняется.
-- Результаты требуют ручной проверки.
-- Метки не являются юридическими фактами.
+Результаты разметки являются вероятностным OSINT-свидетельством. Их нельзя использовать как юридическое доказательство.

@@ -218,7 +218,7 @@ def load_report_data(
         )
         evidence_lines = [
             f"- `{example.label}` from `{example.source_url}` for `{example.address}`. "
-            f"Evidence: {example.evidence_text}"
+            f"Фрагмент: {example.evidence_text}"
             for example in examples
         ]
         return ReportData(
@@ -250,8 +250,11 @@ def load_report_data(
             latest_discovery_run=breakdowns.latest_discovery_run,
             site_crawl_runs_total=breakdowns.site_crawl_runs_total,
             latest_site_crawl_run=breakdowns.latest_site_crawl_run,
-            evidence_lines=evidence_lines or ["- No stored evidence examples available."],
-            matched_records_line="Live storage summary does not use fixture matching.",
+            evidence_lines=evidence_lines
+            or ["- Сохраненные подтверждающие фрагменты отсутствуют."],
+            matched_records_line=(
+                "Сводка по хранилищу не использует сравнение с ожидаемыми метками."
+            ),
         )
 
     scored_records, demo_summary = score_demo_dataset(demo_dataset_path)
@@ -260,12 +263,12 @@ def load_report_data(
         evidence = (
             record.evidence_examples[0]
             if record.evidence_examples
-            else "No evidence captured."
+            else "Подтверждающий фрагмент не сохранен."
         )
-        predicted = ", ".join(record.predicted_labels) or "none"
+        predicted = ", ".join(record.predicted_labels) or "нет"
         evidence_lines.append(
-            f"- `{record.id}`: expected `{record.expected_label}`, "
-            f"predicted `{predicted}`. Evidence: {evidence}"
+            f"- `{record.id}`: ожидалась метка `{record.expected_label}`, "
+            f"получено `{predicted}`. Фрагмент: {evidence}"
         )
     return ReportData(
         scope="demo_dataset",
@@ -298,7 +301,7 @@ def load_report_data(
         latest_site_crawl_run=None,
         evidence_lines=evidence_lines,
         matched_records_line=(
-            "Fixture label agreement: "
+            "Совпадение с ожидаемыми метками: "
             f"{demo_summary['matched_demo_records']}/{demo_summary['total_demo_records']}"
         ),
     )
@@ -322,37 +325,37 @@ def build_markdown_report(
     baseline_metrics = evaluate_model(dataset_path=baseline_dataset_path)
 
     lines = [
-        "# OSINT Crypto Address Labeling Report",
+        "# Отчет по разметке криптоадресов",
         "",
-        f"Generated at: {datetime.now(UTC).isoformat()}",
+        f"Сформировано: {datetime.now(UTC).isoformat()}",
         "",
-        "## Scope",
+        "## Область проверки",
         "",
-        f"- Dataset scope: {report_data.scope}",
-        f"- Summary source: {report_data.dataset_path}",
-        "- Scoring pipeline: extraction -> context building -> weak labeling",
-        "- Baseline model: TF-IDF + Logistic Regression",
+        f"- Режим данных: {_format_report_scope(report_data.scope)}",
+        f"- Источник сводки: {report_data.dataset_path}",
+        "- Путь обработки: извлечение адресов -> построение контекста -> разметка по правилам",
+        "- Базовая модель: TF-IDF и логистическая регрессия",
         "",
-        "## Dataset Summary",
+        "## Сводка данных",
         "",
-        f"- Total fetch attempts: {report_data.total_fetch_attempts}",
-        f"- Successful fetches: {report_data.successful_fetches}",
-        f"- Failed fetches: {report_data.failed_fetches}",
-        f"- Policy rejections: {report_data.policy_rejections}",
-        f"- Total pages: {report_data.total_pages}",
-        f"- Pages with mentions: {report_data.pages_with_mentions}",
-        f"- Total contexts: {report_data.total_contexts}",
-        f"- Unique addresses: {report_data.unique_addresses}",
-        f"- Unique sources: {report_data.unique_sources}",
-        f"- Unique domains: {report_data.unique_domains}",
-        f"- Coverage: {report_data.coverage:.3f}",
+        f"- Попыток загрузки страниц: {report_data.total_fetch_attempts}",
+        f"- Успешных загрузок: {report_data.successful_fetches}",
+        f"- Ошибок загрузки: {report_data.failed_fetches}",
+        f"- Отклонений по политике: {report_data.policy_rejections}",
+        f"- Страниц: {report_data.total_pages}",
+        f"- Страниц с упоминаниями: {report_data.pages_with_mentions}",
+        f"- Контекстов: {report_data.total_contexts}",
+        f"- Уникальных адресов: {report_data.unique_addresses}",
+        f"- Уникальных источников: {report_data.unique_sources}",
+        f"- Уникальных доменов: {report_data.unique_domains}",
+        f"- Покрытие не `unknown`: {report_data.coverage:.3f}",
         f"- {report_data.matched_records_line}",
-        f"- p95 pipeline latency (ms): {report_data.p95_latency_ms:.3f}",
-        f"- Baseline model artifact exists: {'yes' if model_path.exists() else 'no'}",
+        f"- 95-й процентиль времени локальной обработки, мс: {report_data.p95_latency_ms:.3f}",
+        f"- Файл базовой модели найден: {'да' if model_path.exists() else 'нет'}",
         "",
-        "## Predicted Label Distribution",
+        "## Распределение меток",
         "",
-        "| Label | Count |",
+        "| Метка | Количество |",
         "| --- | ---: |",
     ]
 
@@ -362,44 +365,47 @@ def build_markdown_report(
     lines.extend(
         [
             "",
-            "## Ingestion Quality",
+            "## Качество загрузки",
             "",
-            f"- Success rate: {_format_optional_float(report_data.success_rate)}",
-            f"- Failure rate: {_format_optional_float(report_data.failure_rate)}",
-            f"- Rejection rate: {_format_optional_float(report_data.rejection_rate)}",
-            f"- Mention yield: {_format_optional_float(report_data.mention_yield)}",
+            f"- Доля успешных загрузок: {_format_optional_float(report_data.success_rate)}",
+            f"- Доля ошибок загрузки: {_format_optional_float(report_data.failure_rate)}",
+            f"- Доля отклонений политикой: {_format_optional_float(report_data.rejection_rate)}",
+            f"- Выход упоминаний на страницу: {_format_optional_float(report_data.mention_yield)}",
         ]
     )
 
     lines.extend(
         [
             "",
-            "## Discovery Run Analytics",
+            "## Получение ссылок",
             "",
-            f"- Persisted discovery runs: {report_data.discovery_runs_total}",
+            f"- Сохраненных запусков получения ссылок: {report_data.discovery_runs_total}",
         ]
     )
 
     latest_discovery_run = report_data.latest_discovery_run
     if latest_discovery_run is None:
-        lines.append("- Latest discovery run: none")
+        lines.append("- Последний запуск получения ссылок: отсутствует")
     else:
         lines.extend(
             [
-                f"- Latest registry file: {latest_discovery_run['registry_file']}",
-                f"- Latest discovery run timestamp: {latest_discovery_run['created_at']}",
-                f"- Candidate URLs: {latest_discovery_run['unique_candidate_urls']}",
-                f"- New seed URLs: {latest_discovery_run['new_seed_urls']}",
-                f"- Dedup-skipped URLs: {latest_discovery_run['skipped_existing_urls']}",
-                f"- Requested fetch URLs: {latest_discovery_run['requested_urls']}",
-                f"- Fetched pages: {latest_discovery_run['fetched_pages']}",
+                f"- Файл реестра: {latest_discovery_run['registry_file']}",
+                f"- Время запуска: {latest_discovery_run['created_at']}",
+                f"- Найденных ссылок-кандидатов: {latest_discovery_run['unique_candidate_urls']}",
+                f"- Новых стартовых ссылок: {latest_discovery_run['new_seed_urls']}",
                 (
-                    "- Total mentions from latest discovery run: "
+                    "- Пропущенных уже известных ссылок: "
+                    f"{latest_discovery_run['skipped_existing_urls']}"
+                ),
+                f"- Запрошенных ссылок: {latest_discovery_run['requested_urls']}",
+                f"- Загруженных страниц: {latest_discovery_run['fetched_pages']}",
+                (
+                    "- Найденных упоминаний в последнем запуске: "
                     f"{latest_discovery_run['total_mentions']}"
                 ),
                 (
-                    "- Latest run refetch-existing: "
-                    f"{'yes' if latest_discovery_run['refetch_existing'] else 'no'}"
+                    "- Повторная загрузка уже известных ссылок: "
+                    f"{'да' if latest_discovery_run['refetch_existing'] else 'нет'}"
                 ),
             ]
         )
@@ -407,15 +413,15 @@ def build_markdown_report(
     lines.extend(
         [
             "",
-            "## Site Crawl Run Analytics",
+            "## Обход сайта",
             "",
-            f"- Persisted site crawl runs: {report_data.site_crawl_runs_total}",
+            f"- Сохраненных запусков обхода сайта: {report_data.site_crawl_runs_total}",
         ]
     )
 
     latest_site_crawl_run = report_data.latest_site_crawl_run
     if latest_site_crawl_run is None:
-        lines.append("- Latest site crawl run: none")
+        lines.append("- Последний запуск обхода сайта: отсутствует")
     else:
         labels_distribution = json.dumps(
             latest_site_crawl_run["labels_distribution"],
@@ -427,47 +433,47 @@ def build_markdown_report(
         )
         lines.extend(
             [
-                f"- Latest site crawl run id: {latest_site_crawl_run['id']}",
-                f"- Latest site crawl run timestamp: {latest_site_crawl_run['created_at']}",
-                f"- Seed URLs: {', '.join(latest_site_crawl_run['seed_urls'])}",
-                f"- Allow domains: {', '.join(latest_site_crawl_run['allow_domains'])}",
-                f"- Max depth: {latest_site_crawl_run['max_depth']}",
-                f"- Max pages: {latest_site_crawl_run['max_pages']}",
-                f"- Discovered URLs: {latest_site_crawl_run['discovered_urls']}",
+                f"- Идентификатор последнего запуска: {latest_site_crawl_run['id']}",
+                f"- Время запуска: {latest_site_crawl_run['created_at']}",
+                f"- Стартовые ссылки: {', '.join(latest_site_crawl_run['seed_urls'])}",
+                f"- Разрешенные домены: {', '.join(latest_site_crawl_run['allow_domains'])}",
+                f"- Максимальная глубина: {latest_site_crawl_run['max_depth']}",
+                f"- Максимум страниц: {latest_site_crawl_run['max_pages']}",
+                f"- Обнаруженных ссылок: {latest_site_crawl_run['discovered_urls']}",
                 (
-                    "- Duplicate URLs skipped: "
+                    "- Пропущенных дублей: "
                     f"{latest_site_crawl_run['duplicate_urls_skipped']}"
                 ),
                 (
-                    "- Storage-skipped existing URLs: "
+                    "- Пропущенных уже сохраненных ссылок: "
                     f"{latest_site_crawl_run['skipped_existing_urls']}"
                 ),
-                f"- Requested URLs: {latest_site_crawl_run['requested_urls']}",
-                f"- Accepted URLs: {latest_site_crawl_run['accepted_urls']}",
-                f"- Rejected URLs: {latest_site_crawl_run['rejected_urls']}",
-                f"- Fetched pages: {latest_site_crawl_run['fetched_pages']}",
-                f"- Failed URLs: {latest_site_crawl_run['failed_urls']}",
+                f"- Запрошенных ссылок: {latest_site_crawl_run['requested_urls']}",
+                f"- Принятых ссылок: {latest_site_crawl_run['accepted_urls']}",
+                f"- Отклоненных ссылок: {latest_site_crawl_run['rejected_urls']}",
+                f"- Загруженных страниц: {latest_site_crawl_run['fetched_pages']}",
+                f"- Ошибок загрузки: {latest_site_crawl_run['failed_urls']}",
                 (
-                    "- Pages with mentions: "
+                    "- Страниц с упоминаниями: "
                     f"{latest_site_crawl_run['pages_with_mentions']}"
                 ),
                 (
-                    "- Total mentions from latest site crawl run: "
+                    "- Упоминаний в последнем обходе: "
                     f"{latest_site_crawl_run['total_mentions']}"
                 ),
-                f"- Label distribution: {labels_distribution}",
-                f"- Network distribution: {networks_distribution}",
+                f"- Распределение меток: {labels_distribution}",
+                f"- Распределение сетей: {networks_distribution}",
             ]
         )
 
     lines.extend(
         [
             "",
-            "## Source Breakdown",
+            "## Разбивка по источникам",
             "",
-            "### Source Types",
+            "### Типы источников",
             "",
-            "| Source Type | Count |",
+            "| Тип источника | Количество |",
             "| --- | ---: |",
         ]
     )
@@ -478,9 +484,9 @@ def build_markdown_report(
     lines.extend(
         [
             "",
-            "### Top Domains By Pages",
+            "### Домены по числу страниц",
             "",
-            "| Domain | Pages |",
+            "| Домен | Страницы |",
             "| --- | ---: |",
         ]
     )
@@ -491,9 +497,9 @@ def build_markdown_report(
     lines.extend(
         [
             "",
-            "### Top Domains With Mentions",
+            "### Домены со страницами, где есть упоминания",
             "",
-            "| Domain | Pages With Mentions |",
+            "| Домен | Страницы с упоминаниями |",
             "| --- | ---: |",
         ]
     )
@@ -504,9 +510,9 @@ def build_markdown_report(
     lines.extend(
         [
             "",
-            "### Top Failure Reasons",
+            "### Причины ошибок загрузки",
             "",
-            "| Reason | Count |",
+            "| Причина | Количество |",
             "| --- | ---: |",
         ]
     )
@@ -515,14 +521,14 @@ def build_markdown_report(
         for reason, count in report_data.failure_reasons_distribution.items():
             lines.append(f"| {reason} | {count} |")
     else:
-        lines.append("| none | 0 |")
+        lines.append("| нет | 0 |")
 
     lines.extend(
         [
             "",
-            "### Top Rejection Reasons",
+            "### Причины отклонения ссылок",
             "",
-            "| Reason | Count |",
+            "| Причина | Количество |",
             "| --- | ---: |",
         ]
     )
@@ -531,22 +537,22 @@ def build_markdown_report(
         for reason, count in report_data.rejection_reasons_distribution.items():
             lines.append(f"| {reason} | {count} |")
     else:
-        lines.append("| none | 0 |")
+        lines.append("| нет | 0 |")
 
     lines.extend(
         [
             "",
-            "## Baseline Model Metrics",
+            "## Метрики базовой модели",
             "",
-            f"- Accuracy: {baseline_metrics['accuracy']:.3f}",
-            f"- Macro F1: {baseline_metrics['macro_f1']:.3f}",
-            f"- Coverage: {baseline_metrics['coverage']:.3f}",
-            f"- Train size: {baseline_metrics['train_size']}",
-            f"- Test size: {baseline_metrics['test_size']}",
+            f"- Точность: {baseline_metrics['accuracy']:.3f}",
+            f"- Средний F1: {baseline_metrics['macro_f1']:.3f}",
+            f"- Покрытие: {baseline_metrics['coverage']:.3f}",
+            f"- Обучающих записей: {baseline_metrics['train_size']}",
+            f"- Проверочных записей: {baseline_metrics['test_size']}",
             "",
-            "### Per-Class Metrics",
+            "### Метрики по категориям",
             "",
-            "| Label | Precision | Recall | F1 | Support |",
+            "| Метка | Точность | Полнота | F1 | Поддержка |",
             "| --- | ---: | ---: | ---: | ---: |",
         ]
     )
@@ -565,9 +571,9 @@ def build_markdown_report(
     lines.extend(
         [
             "",
-            "### High-Risk Metrics",
+            "### Метрики рискованных категорий",
             "",
-            "| Label | PR-AUC | Recall@FPR<=1% |",
+            "| Метка | PR-AUC | Полнота при FPR<=1% |",
             "| --- | ---: | ---: |",
         ]
     )
@@ -580,7 +586,7 @@ def build_markdown_report(
     lines.extend(
         [
             "",
-            "## Evidence Examples",
+            "## Примеры подтверждающих фрагментов",
             "",
         ]
     )
@@ -590,24 +596,22 @@ def build_markdown_report(
     lines.extend(
         [
             "",
-            "## Errors And Limitations",
+            "## Ограничения",
             "",
             (
-                "- The fixture and processed datasets are synthetic and too small "
-                "for real-world quality claims."
+                "- Локальные и подготовленные наборы малы и не подходят для заявлений "
+                "о качестве на реальном интернете."
             ),
             (
-                "- Weak labels still rely on deterministic heuristics and should "
-                "not be treated as ground truth."
+                "- Метки по правилам являются предварительными и не являются эталонной истиной."
             ),
             (
-                "- The baseline classifier metrics are useful for pipeline "
-                "validation, not for final thesis conclusions about "
-                "operational accuracy."
+                "- Метрики базовой модели полезны для проверки контура классификации, "
+                "но не доказывают эксплуатационную точность."
             ),
             (
-                "- Storage-backed reporting depends on whether `DATABASE_URL` is "
-                "configured and populated before report generation."
+                "- Отчет по хранилищу зависит от того, настроена ли база данных "
+                "и есть ли в ней данные перед запуском."
             ),
             "",
         ]
@@ -698,8 +702,15 @@ def run_report_generation(
 
 def _format_optional_float(value: float | None) -> str:
     if value is None:
-        return "n/a"
+        return "нет данных"
     return f"{value:.3f}"
+
+
+def _format_report_scope(scope: str) -> str:
+    return {
+        "storage": "хранилище",
+        "demo_dataset": "демонстрационный набор",
+    }.get(scope, scope)
 
 
 def _sorted_counter(counter: Counter[str], *, limit: int | None = None) -> dict[str, int]:
